@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="csrf-token" content="Fi0dy4jj9w7EEpIdlMK6sEM3eZmdNV1Za2Thhvxu">
+    <meta name="theme-color" content="#0b1730">
+    <title>داشبورد · دفتر — سامانه مدیریت دانش‌آموز</title>
+    <script>
+        document.documentElement.classList.add('js');
+        try {
+            const t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+        } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&display=swap">
+    <style>
+/*! tailwindcss v4.3.3 | MIT License | https://tailwindcss.com */
+@layer properties{@supports (((-webkit-hyphens:none)) and (not (margin-trim:inline))) or ((-moz-orient:inline) and (not (color:rgb(from red r g b)))){*,:before,:after,::backdrop{--tw-translate-x:0;--tw-translate-y:0;--tw-translate-z:0;--tw-scale-x:1;--tw-scale-y:1;--tw-scale-z:1;--tw-space-y-reverse:0;--tw-space-x-reverse:0;--tw-divide-y-reverse:0;--tw-border-style:solid;--tw-gradient-position:initial;--tw-gradient-from:#0000;--tw-gradient-via:#0000;--tw-gradient-to:#0000;--tw-gradient-stops:initial;--tw-gradient-via-stops:initial;--tw-gradient-from-position:0%;--tw-gradient-via-position:50%;--tw-gradient-to-position:100%;--tw-leading:initial;--tw-font-weight:initial;--tw-tracking:initial;--tw-ordinal:initial;--tw-slashed-zero:initial;--tw-numeric-figure:initial;--tw-numeric-spacing:initial;--tw-numeric-fraction:initial;--tw-shadow:0 0 #0000;--tw-shadow-color:initial;--tw-shadow-alpha:100%;--tw-inset-shadow:0 0 #0000;--tw-inset-shadow-color:initial;--tw-inset-shadow-alpha:100%;--tw-ring-color:initial;--tw-ring-shadow:0 0 #0000;--tw-inset-ring-color:initial;--tw-inset-ring-shadow:0 0 #0000;--tw-ring-inset:initial;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-offset-shadow:0 0 #0000;--tw-blur:initial;--tw-brightness:initial;--tw-contrast:initial;--tw-grayscale:initial;--tw-hue-rotate:initial;--tw-invert:initial;--tw-opacity:initial;--tw-saturate:initial;--tw-sepia:initial;--tw-drop-shadow:initial;--tw-drop-shadow-color:initial;--tw-drop-shadow-alpha:100%;--tw-drop-shadow-size:initial;--tw-backdrop-blur:initial;--tw-backdrop-brightness:initial;--tw-backdrop-contrast:initial;--tw-backdrop-grayscale:initial;--tw-backdrop-hue-rotate:initial;--tw-backdrop-invert:initial;--tw-backdrop-opacity:initial;--tw-backdrop-saturate:initial;--tw-backdrop-sepia:initial;--tw-duration:initial;--tw-ease:initial;--tw-content:"";--tw-outline-style:solid;--tw-rotate-x:initial;--tw-rotate-y:initial;--tw-rotate-z:initial;--tw-skew-x:initial;--tw-skew-y:initial}}}@layer theme{:root,:host{--font-sans:"Vazirmatn", ui-sans-serif, system-ui, sans-serif;--font-mono:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;--color-sky-50:oklch(97.7% .013 236.62);--color-sky-200:oklch(90.1% .058 230.902);--color-sky-300:oklch(82.8% .111 230.318);--color-sky-400:oklch(74.6% .16 232.661);--color-sky-500:oklch(68.5% .169 237.323);--color-sky-600:oklch(58.8% .158 241.966);--color-sky-700:oklch(50% .134 242.749);--color-slate-300:oklch(86.9% .022 252.894);--color-slate-400:oklch(70.4% .04 256.788);--color-slate-500:oklch(55.4% .046 257.417);--color-slate-600:oklch(44.6% .043 257.281);--color-slate-700:oklch(37.2% .044 257.287);--color-black:#000;--color-white:#fff;--spacing:.25rem;--container-sm:24rem;--container-md:28rem;--container-xl:36rem;--container-2xl:42rem;--container-3xl:48rem;--text-xs:.75rem;--text-xs--line-height:calc(1 / .75);--text-sm:.875rem;--text-sm--line-height:calc(1.25 / .875);--text-base:1rem;--text-base--line-height:calc(1.5 / 1);--text-lg:1.125rem;--text-lg--line-height:calc(1.75 / 1.125);--text-2xl:1.5rem;--text-2xl--line-height:calc(2 / 1.5);--text-3xl:1.875rem;--text-3xl--line-height:calc(2.25 / 1.875);--text-4xl:2.25rem;--text-4xl--line-height:calc(2.5 / 2.25);--font-weight-normal:400;--font-weight-medium:500;--font-weight-semibold:600;--font-weight-bold:700;--font-weight-extrabold:800;--font-weight-black:900;--tracking-tight:-.025em;--leading-tight:1.25;--radius-sm:.25rem;--radius-md:.375rem;--radius-lg:.5rem;--radius-xl:.75rem;--radius-2xl:1rem;--radius-3xl:1.5rem;--animate-spin:spin 1s linear infinite;--animate-ping:ping 1s cubic-bezier(0, 0, .2, 1) infinite;--animate-pulse:pulse 2s cubic-bezier(.4, 0, .6, 1) infinite;--blur-sm:8px;--blur-md:12px;--blur-xl:24px;--blur-3xl:64px;--default-transition-duration:.15s;--default-transition-timing-function:cubic-bezier(.4, 0, .2, 1);--default-font-family:var(--font-sans);--default-mono-font-family:var(--font-mono);--color-brand-50:#eef3ff;--color-brand-100:#dce6fe;--color-brand-200:#bdd0fd;--color-brand-300:#8fb0fb;--color-brand-400:#5b86f6;--color-brand-500:#3563ef;--color-brand-600:#1f4ad8;--color-brand-700:#1a3bb0;--color-ink-700:#18294a;--color-ink-900:#0b1730;--color-ink-950:#060e1f;--color-gold-50:#fff8eb;--color-gold-100:#feedc7;--color-gold-300:#fbc254;--color-gold-400:#f5a623;--color-gold-500:#d98a0b;--color-gold-600:#b36a07;--color-brick-50:#fdf2f1;--color-brick-100:#fbe2df;--color-brick-400:#e8705f;--color-brick-500:#d64a37;--color-brick-600:#b8382a;--ease-emphasized:cubic-bezier(.2, 0, 0, 1);--ease-spring:cubic-bezier(.34, 1.56, .64, 1);--ease-out-expo:cubic-bezier(.16, 1, .3, 1);--shadow-soft:0 1px 2px #0b17300a, 0 4px 16px -4px #0b173014;--shadow-lift:0 2px 4px #0b17300a, 0 18px 40px -12px #0b17302e;--shadow-glow:0 0 0 1px #3563ef40, 0 8px 30px -6px #3563ef73}}@layer base{*,:after,:before,::backdrop{box-sizing:border-box;border:0 solid;margin:0;padding:0}::file-selector-button{box-sizing:border-box;border:0 solid;margin:0;padding:0}html,:host{-webkit-text-size-adjust:100%;tab-size:4;line-height:1.5;font-family:var(--default-font-family,-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji");font-feature-settings:var(--default-font-feature-settings,normal);font-variation-settings:var(--default-font-variation-settings,normal);-webkit-tap-highlight-color:transparent}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;-webkit-text-decoration:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,samp,pre{font-family:var(--default-mono-font-family,ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace);font-feature-settings:var(--default-mono-font-feature-settings,normal);font-variation-settings:var(--default-mono-font-variation-settings,normal);font-size:1em}small{font-size:80%}sub,sup{vertical-align:baseline;font-size:75%;line-height:0;position:relative}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}:-moz-focusring:where(:not(iframe)){outline:auto}progress{vertical-align:baseline}summary{display:list-item}ol,ul,menu{list-style:none}img,svg,video,canvas,audio,iframe,embed,object{vertical-align:middle;display:block}img,video{max-width:100%;height:auto}button,input,select,optgroup,textarea{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}::file-selector-button{font:inherit;font-feature-settings:inherit;font-variation-settings:inherit;letter-spacing:inherit;color:inherit;opacity:1;background-color:#0000;border-radius:0}:where(select:is([multiple],[size])) optgroup{font-weight:bolder}:where(select:is([multiple],[size])) optgroup option{padding-inline-start:20px}::file-selector-button{margin-inline-end:4px}::placeholder{opacity:1}@supports (not ((-webkit-appearance:-apple-pay-button))) or (contain-intrinsic-size:1px){::placeholder{color:currentColor}@supports (color:color-mix(in lab, red, red)){::placeholder{color:color-mix(in oklab, currentcolor 50%, transparent)}}}textarea{resize:vertical}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-date-and-time-value{min-height:1lh;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-datetime-edit{padding-block:0}::-webkit-datetime-edit-year-field{padding-block:0}::-webkit-datetime-edit-month-field{padding-block:0}::-webkit-datetime-edit-day-field{padding-block:0}::-webkit-datetime-edit-hour-field{padding-block:0}::-webkit-datetime-edit-minute-field{padding-block:0}::-webkit-datetime-edit-second-field{padding-block:0}::-webkit-datetime-edit-millisecond-field{padding-block:0}::-webkit-datetime-edit-meridiem-field{padding-block:0}::-webkit-calendar-picker-indicator{line-height:1}:-moz-ui-invalid{box-shadow:none}button,input:where([type=button],[type=reset],[type=submit]){appearance:button}::file-selector-button{appearance:button}::-webkit-inner-spin-button{height:auto}::-webkit-outer-spin-button{height:auto}[hidden]:where(:not([hidden=until-found])){display:none!important}html{-webkit-tap-highlight-color:transparent;text-rendering:optimizelegibility;font-feature-settings:"ss01"}body{background-color:var(--c-bg);font-family:var(--font-sans);color:var(--c-fg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}::selection{background-color:#3563ef33}@supports (color:color-mix(in lab, red, red)){::selection{background-color:color-mix(in oklab, var(--color-brand-500) 20%, transparent)}}::selection{color:var(--c-fg)}:focus-visible{outline-style:var(--tw-outline-style);outline-offset:2px;outline-width:2px;outline-color:var(--color-brand-500)}input[type=time],input[dir=ltr]{text-align:right}[x-cloak]{display:none!important}::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background-color:var(--c-line-strong);background-clip:padding-box;border:3px solid #0000;border-radius:2147483647px}::-webkit-scrollbar-track{background:0 0}}@layer components{.card{border-radius:var(--radius-2xl);border-style:var(--tw-border-style);border-width:1px;border-color:var(--c-line);background-color:var(--c-surface);--tw-shadow:var(--shadow-soft);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);position:relative}.card-hover{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));--tw-duration:.3s;--tw-ease:var(--ease-emphasized);transition-duration:.3s;transition-timing-function:var(--ease-emphasized)}@media (hover:hover){.card-hover:hover{--tw-translate-y:calc(var(--spacing) * -.5);translate:var(--tw-translate-x) var(--tw-translate-y);border-color:var(--c-line-strong);--tw-shadow:var(--shadow-lift);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}}.btn{justify-content:center;align-items:center;gap:calc(var(--spacing) * 2);border-radius:var(--radius-xl);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 2.5);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);white-space:nowrap;transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));--tw-duration:.2s;--tw-ease:var(--ease-emphasized);transition-duration:.2s;transition-timing-function:var(--ease-emphasized);-webkit-user-select:none;user-select:none;display:inline-flex;position:relative;overflow:hidden}.btn:active{scale:.97}.btn:disabled{pointer-events:none;opacity:.5}.btn-sm{border-radius:var(--radius-lg);padding-inline:calc(var(--spacing) * 3);padding-block:calc(var(--spacing) * 1.5);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.btn-primary{background-color:var(--color-brand-600);color:var(--color-white);--tw-shadow:inset 0 1px 0 var(--tw-shadow-color,#ffffff26), 0 1px 2px var(--tw-shadow-color,#0b173033);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}@media (hover:hover){.btn-primary:hover{background-color:var(--color-brand-700);--tw-shadow:var(--shadow-glow);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}}.btn-primary:after{content:"";pointer-events:none;--tw-skew-x:skewX(-20deg);width:50%;transform:var(--tw-rotate-x,) var(--tw-rotate-y,) var(--tw-rotate-z,) var(--tw-skew-x,) var(--tw-skew-y,);--tw-gradient-position:to left in oklab;background-image:linear-gradient(var(--tw-gradient-stops));--tw-gradient-from:transparent;--tw-gradient-via:#ffffff40;position:absolute;inset-block:0;inset-inline-start:-100%}@supports (color:color-mix(in lab, red, red)){.btn-primary:after{--tw-gradient-via:color-mix(in oklab, var(--color-white) 25%, transparent)}}.btn-primary:after{--tw-gradient-via-stops:var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));--tw-gradient-to:transparent;transition:inset-inline-start .7s var(--ease-out-expo)}.btn-primary:hover:after{inset-inline-start:150%}.btn-secondary{border-style:var(--tw-border-style);border-width:1px;border-color:var(--c-line);background-color:var(--c-surface);color:var(--c-fg);--tw-shadow:var(--shadow-soft);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}@media (hover:hover){.btn-secondary:hover{border-color:var(--c-line-strong);background-color:var(--c-surface-2)}}.btn-ghost{color:var(--c-muted)}@media (hover:hover){.btn-ghost:hover{background-color:var(--c-surface-3);color:var(--c-fg)}}.btn-danger{background-color:var(--color-brick-500);color:var(--color-white)}@media (hover:hover){.btn-danger:hover{background-color:var(--color-brick-600)}}.btn-gold{background-color:var(--color-gold-400);color:var(--color-ink-900)}@media (hover:hover){.btn-gold:hover{background-color:var(--color-gold-300)}}.icon-btn{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10);border-radius:var(--radius-xl);color:var(--c-muted);transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));justify-content:center;align-items:center;display:inline-flex}@media (hover:hover){.icon-btn:hover{background-color:var(--c-surface-3);color:var(--c-fg)}}.icon-btn:active{--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x) var(--tw-scale-y)}.label{margin-bottom:calc(var(--spacing) * 1.5);--tw-font-weight:var(--font-weight-semibold);font-size:13px;font-weight:var(--font-weight-semibold);color:var(--c-fg);display:block}.hint{margin-top:calc(var(--spacing) * 1.5);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));color:var(--c-subtle)}.field-error{margin-top:calc(var(--spacing) * 1.5);align-items:center;gap:var(--spacing);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium);color:var(--color-brick-500);animation:shake .4s var(--ease-emphasized);display:flex}.input{border-radius:var(--radius-xl);border-style:var(--tw-border-style);border-width:1px;border-color:var(--c-line);background-color:var(--c-surface);width:100%;padding-inline:calc(var(--spacing) * 3.5);padding-block:calc(var(--spacing) * 2.5);font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));color:var(--c-fg);--tw-shadow:inset 0 1px 2px var(--tw-shadow-color,#0b17300a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));--tw-duration:.2s;transition-duration:.2s;display:block}.input::placeholder{color:var(--c-subtle)}@media (hover:hover){.input:hover{border-color:var(--c-line-strong)}}.input:focus{border-color:var(--color-brand-500);--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);--tw-ring-color:#3563ef26}@supports (color:color-mix(in lab, red, red)){.input:focus{--tw-ring-color:color-mix(in oklab, var(--color-brand-500) 15%, transparent)}}.input:focus{--tw-outline-style:none;outline-style:none}.input.is-invalid{border-color:var(--color-brick-400)}.input.is-invalid:focus{border-color:var(--color-brick-500);--tw-ring-color:#d64a3726}@supports (color:color-mix(in lab, red, red)){.input.is-invalid:focus{--tw-ring-color:color-mix(in oklab, var(--color-brick-500) 15%, transparent)}}select.input{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%238a98ae'%3E%3Cpath fill-rule='evenodd' d='M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z'/%3E%3C/svg%3E");background-position:.75rem;background-repeat:no-repeat;background-size:1.1rem;padding-inline-start:calc(var(--spacing) * 10);padding-inline-end:calc(var(--spacing) * 3.5)}.badge{align-items:center;gap:var(--spacing);padding-inline:calc(var(--spacing) * 2.5);padding-block:calc(var(--spacing) * .5);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);white-space:nowrap;--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);--tw-ring-inset:inset;border-radius:2147483647px;display:inline-flex}.badge-brand{background-color:var(--color-brand-50);color:var(--color-brand-700);--tw-ring-color:var(--color-brand-200)}.badge-brand:where(.dark,.dark *){background-color:#3563ef1a}@supports (color:color-mix(in lab, red, red)){.badge-brand:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brand-500) 10%, transparent)}}.badge-brand:where(.dark,.dark *){color:var(--color-brand-300);--tw-ring-color:#3563ef40}@supports (color:color-mix(in lab, red, red)){.badge-brand:where(.dark,.dark *){--tw-ring-color:color-mix(in oklab, var(--color-brand-500) 25%, transparent)}}.badge-info{background-color:var(--color-sky-50);color:var(--color-sky-700);--tw-ring-color:var(--color-sky-200)}.badge-info:where(.dark,.dark *){background-color:#00a5ef1a}@supports (color:color-mix(in lab, red, red)){.badge-info:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-sky-500) 10%, transparent)}}.badge-info:where(.dark,.dark *){color:var(--color-sky-300);--tw-ring-color:#00a5ef40}@supports (color:color-mix(in lab, red, red)){.badge-info:where(.dark,.dark *){--tw-ring-color:color-mix(in oklab, var(--color-sky-500) 25%, transparent)}}.badge-warning{background-color:var(--color-gold-50);color:var(--color-gold-600);--tw-ring-color:var(--color-gold-100)}.badge-warning:where(.dark,.dark *){background-color:#f5a6231a}@supports (color:color-mix(in lab, red, red)){.badge-warning:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-gold-400) 10%, transparent)}}.badge-warning:where(.dark,.dark *){color:var(--color-gold-300);--tw-ring-color:#f5a62340}@supports (color:color-mix(in lab, red, red)){.badge-warning:where(.dark,.dark *){--tw-ring-color:color-mix(in oklab, var(--color-gold-400) 25%, transparent)}}.badge-danger{background-color:var(--color-brick-50);color:var(--color-brick-600);--tw-ring-color:var(--color-brick-100)}.badge-danger:where(.dark,.dark *){background-color:#d64a371a}@supports (color:color-mix(in lab, red, red)){.badge-danger:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brick-500) 10%, transparent)}}.badge-danger:where(.dark,.dark *){color:var(--color-brick-400);--tw-ring-color:#d64a3740}@supports (color:color-mix(in lab, red, red)){.badge-danger:where(.dark,.dark *){--tw-ring-color:color-mix(in oklab, var(--color-brick-500) 25%, transparent)}}.badge-neutral{background-color:var(--c-surface-3);color:var(--c-muted);--tw-ring-color:var(--c-line)}.table-wrap{overflow-x:auto}.table{width:100%;font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.table th{background-color:var(--c-surface-2);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);text-align:start;font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);white-space:nowrap;color:var(--c-muted)}.table td{border-top-style:var(--tw-border-style);border-top-width:1px;border-color:var(--c-line);padding-inline:calc(var(--spacing) * 4);padding-block:calc(var(--spacing) * 3);vertical-align:middle}.table tbody tr{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}@media (hover:hover){.table tbody tr:hover{background-color:var(--c-surface-2)}}.nav-link{align-items:center;gap:calc(var(--spacing) * 3);border-radius:var(--radius-xl);padding-inline:calc(var(--spacing) * 3);padding-block:calc(var(--spacing) * 2.5);--tw-font-weight:var(--font-weight-medium);font-size:14px;font-weight:var(--font-weight-medium);color:#cad5e2cc;display:flex;position:relative}@supports (color:color-mix(in lab, red, red)){.nav-link{color:color-mix(in oklab, var(--color-slate-300) 80%, transparent)}}.nav-link{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));--tw-duration:.2s;transition-duration:.2s}@media (hover:hover){.nav-link:hover{background-color:#ffffff0d}@supports (color:color-mix(in lab, red, red)){.nav-link:hover{background-color:color-mix(in oklab, var(--color-white) 5%, transparent)}}.nav-link:hover{color:var(--color-white)}}.nav-link.is-active{background-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.nav-link.is-active{background-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.nav-link.is-active{color:var(--color-white)}.nav-link.is-active:before{content:"";height:calc(var(--spacing) * 6);width:var(--spacing);--tw-translate-y:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y);background-color:var(--color-gold-400);animation:grow-y .4s var(--ease-spring);inset-inline-start:calc(var(--spacing) * -3);border-start-end-radius:2147483647px;border-end-end-radius:2147483647px;position:absolute;top:50%}.kbd{height:calc(var(--spacing) * 5);min-width:calc(var(--spacing) * 5);border-radius:var(--radius-md);border-style:var(--tw-border-style);border-width:1px;border-color:var(--c-line);background-color:var(--c-surface-2);padding-inline:var(--spacing);font-family:var(--font-sans);--tw-font-weight:var(--font-weight-semibold);font-size:10px;font-weight:var(--font-weight-semibold);color:var(--c-muted);justify-content:center;align-items:center;display:inline-flex}.segmented{border-radius:var(--radius-xl);border-style:var(--tw-border-style);border-width:1px;border-color:var(--c-line);background-color:var(--c-surface-2);padding:var(--spacing);display:inline-flex}.segmented>*{border-radius:var(--radius-lg);padding-inline:calc(var(--spacing) * 3);padding-block:calc(var(--spacing) * 1.5);font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);color:var(--c-muted);transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.segmented>.is-active{background-color:var(--c-surface);color:var(--c-fg);--tw-shadow:var(--shadow-soft);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.spotlight{isolation:isolate}.spotlight:before{content:"";pointer-events:none;z-index:calc(0 * -1);border-radius:inherit;opacity:0;transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));--tw-duration:.3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), #3563ef17, transparent 45%);transition-duration:.3s;position:absolute;inset:0}.spotlight:hover:before{opacity:1}.hero{border-radius:var(--radius-3xl);background-color:var(--color-ink-900);color:var(--color-white);background-image:radial-gradient(900px 300px at 85% -20%,#3563ef73,#0000 60%),radial-gradient(500px 240px at 0 120%,#f5a6232e,#0000 60%);position:relative;overflow:hidden}.hero:before{content:"";opacity:.4;background-image:linear-gradient(#ffffff0f 1px,#0000 1px),linear-gradient(90deg,#ffffff0f 1px,#0000 1px);background-size:32px 32px;animation:18s linear infinite grid-pan;position:absolute;inset:0;-webkit-mask-image:radial-gradient(at 70% 0,#000 20%,#0000 70%);mask-image:radial-gradient(at 70% 0,#000 20%,#0000 70%)}.hero:after{content:"";pointer-events:none;inset-block:calc(var(--spacing) * -10);width:calc(var(--spacing) * 40);--tw-gradient-position:to left in oklab;background-image:linear-gradient(var(--tw-gradient-stops));--tw-gradient-from:transparent;--tw-gradient-via:#ffffff1a;position:absolute;rotate:12deg}@supports (color:color-mix(in lab, red, red)){.hero:after{--tw-gradient-via:color-mix(in oklab, var(--color-white) 10%, transparent)}}.hero:after{--tw-gradient-via-stops:var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-via) var(--tw-gradient-via-position), var(--tw-gradient-to) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position));--tw-gradient-to:transparent;animation:beam 7s var(--ease-emphasized) infinite}.skeleton{animation:var(--animate-pulse);border-radius:var(--radius-lg);background-color:var(--c-surface-3)}.att-card{align-items:center;gap:calc(var(--spacing) * 3);border-radius:var(--radius-2xl);border-style:var(--tw-border-style);background-color:var(--c-surface);padding:calc(var(--spacing) * 3);text-align:start;transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));--tw-duration:.3s;--tw-ease:var(--ease-emphasized);transition-duration:.3s;transition-timing-function:var(--ease-emphasized);-webkit-user-select:none;user-select:none;border-width:1px;display:flex;position:relative}.att-card[data-status=present]{border-color:var(--color-sky-200);background-color:#f0f9ff99}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=present]{background-color:color-mix(in oklab, var(--color-sky-50) 60%, transparent)}}.att-card[data-status=present]:where(.dark,.dark *){border-color:#00a5ef40}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=present]:where(.dark,.dark *){border-color:color-mix(in oklab, var(--color-sky-500) 25%, transparent)}}.att-card[data-status=present]:where(.dark,.dark *){background-color:#00a5ef0d}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=present]:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-sky-500) 5%, transparent)}}.att-card[data-status=absent]{border-color:var(--color-brick-100);background-color:#fdf2f1b3}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=absent]{background-color:color-mix(in oklab, var(--color-brick-50) 70%, transparent)}}.att-card[data-status=absent]:where(.dark,.dark *){border-color:#d64a374d}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=absent]:where(.dark,.dark *){border-color:color-mix(in oklab, var(--color-brick-500) 30%, transparent)}}.att-card[data-status=absent]:where(.dark,.dark *){background-color:#d64a370d}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=absent]:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brick-500) 5%, transparent)}}.att-card[data-status=late]{border-color:var(--color-gold-100);background-color:#fff8ebb3}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=late]{background-color:color-mix(in oklab, var(--color-gold-50) 70%, transparent)}}.att-card[data-status=late]:where(.dark,.dark *){border-color:#f5a6234d}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=late]:where(.dark,.dark *){border-color:color-mix(in oklab, var(--color-gold-400) 30%, transparent)}}.att-card[data-status=late]:where(.dark,.dark *){background-color:#f5a6230d}@supports (color:color-mix(in lab, red, red)){.att-card[data-status=late]:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-gold-400) 5%, transparent)}}.att-card[data-status=excused]{border-color:var(--c-line);background-color:var(--c-surface-2)}.att-card.bump{animation:pop .4s var(--ease-spring)}.grade-cell{height:calc(var(--spacing) * 10);width:calc(var(--spacing) * 16);border-radius:var(--radius-lg);border-style:var(--tw-border-style);text-align:center;font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height));--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold);--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,);transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration));background-color:#0000;border-width:1px;border-color:#0000}@media (hover:hover){.grade-cell:hover{border-color:var(--c-line)}}.grade-cell:focus{border-color:var(--color-brand-500);background-color:var(--c-surface);--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);--tw-ring-color:#3563ef26}@supports (color:color-mix(in lab, red, red)){.grade-cell:focus{--tw-ring-color:color-mix(in oklab, var(--color-brand-500) 15%, transparent)}}.grade-cell:focus{--tw-outline-style:none;outline-style:none}.grade-cell[data-state=saving]{border-color:var(--color-brand-300);background-color:#eef3ff80}@supports (color:color-mix(in lab, red, red)){.grade-cell[data-state=saving]{background-color:color-mix(in oklab, var(--color-brand-50) 50%, transparent)}}.grade-cell[data-state=saving]:where(.dark,.dark *){background-color:#3563ef1a}@supports (color:color-mix(in lab, red, red)){.grade-cell[data-state=saving]:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brand-500) 10%, transparent)}}.grade-cell[data-state=saved]{animation:1.1s flash-ok}.grade-cell[data-state=error]{border-color:var(--color-brick-400);background-color:var(--color-brick-50);color:var(--color-brick-600)}.grade-cell[data-state=error]:where(.dark,.dark *){background-color:#d64a371a}@supports (color:color-mix(in lab, red, red)){.grade-cell[data-state=error]:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brick-500) 10%, transparent)}}.grade-cell[data-state=error]{animation:.4s shake}.grade-cell.is-low{color:var(--color-brick-500)}}@layer utilities{.pointer-events-auto{pointer-events:auto}.pointer-events-none{pointer-events:none}.collapse{visibility:collapse}.sr-only{clip-path:inset(50%);white-space:nowrap;border-width:0;width:1px;height:1px;margin:-1px;padding:0;position:absolute;overflow:hidden}.absolute{position:absolute}.fixed{position:fixed}.relative{position:relative}.static{position:static}.sticky{position:sticky}.inset-0{inset:0}.inset-x-0{inset-inline:0}.inset-x-3{inset-inline:calc(var(--spacing) * 3)}.inset-y-0{inset-block:0}.-start-6{inset-inline-start:calc(var(--spacing) * -6)}.-start-16{inset-inline-start:calc(var(--spacing) * -16)}.start-0{inset-inline-start:calc(var(--spacing) * 0)}.start-3{inset-inline-start:calc(var(--spacing) * 3)}.-end-24{inset-inline-end:calc(var(--spacing) * -24)}.end-0{inset-inline-end:calc(var(--spacing) * 0)}.end-2{inset-inline-end:calc(var(--spacing) * 2)}.end-3{inset-inline-end:calc(var(--spacing) * 3)}.-top-24{top:calc(var(--spacing) * -24)}.top-0{top:0}.top-2{top:calc(var(--spacing) * 2)}.top-3{top:calc(var(--spacing) * 3)}.top-full{top:100%}.-bottom-8{bottom:calc(var(--spacing) * -8)}.-bottom-24{bottom:calc(var(--spacing) * -24)}.bottom-3{bottom:calc(var(--spacing) * 3)}.bottom-20{bottom:calc(var(--spacing) * 20)}.z-10{z-index:10}.z-20{z-index:20}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.z-\[5\]{z-index:5}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.z-\[80\]{z-index:80}.order-1{order:1}.order-2{order:2}.col-span-2{grid-column:span 2/span 2}.col-span-full{grid-column:1/-1}.m-3{margin:calc(var(--spacing) * 3)}.m-4{margin:calc(var(--spacing) * 4)}.mx-1{margin-inline:var(--spacing)}.mx-4{margin-inline:calc(var(--spacing) * 4)}.mx-auto{margin-inline:auto}.my-auto{margin-block:auto}.ms-1{margin-inline-start:var(--spacing)}.ms-auto{margin-inline-start:auto}.-mt-10{margin-top:calc(var(--spacing) * -10)}.mt-0\.5{margin-top:calc(var(--spacing) * .5)}.mt-1{margin-top:var(--spacing)}.mt-1\.5{margin-top:calc(var(--spacing) * 1.5)}.mt-2{margin-top:calc(var(--spacing) * 2)}.mt-3{margin-top:calc(var(--spacing) * 3)}.mt-4{margin-top:calc(var(--spacing) * 4)}.mt-5{margin-top:calc(var(--spacing) * 5)}.mt-6{margin-top:calc(var(--spacing) * 6)}.mt-8{margin-top:calc(var(--spacing) * 8)}.mt-10{margin-top:calc(var(--spacing) * 10)}.mt-auto{margin-top:auto}.mb-1\.5{margin-bottom:calc(var(--spacing) * 1.5)}.mb-2{margin-bottom:calc(var(--spacing) * 2)}.mb-3{margin-bottom:calc(var(--spacing) * 3)}.mb-4{margin-bottom:calc(var(--spacing) * 4)}.mb-5{margin-bottom:calc(var(--spacing) * 5)}.mb-6{margin-bottom:calc(var(--spacing) * 6)}.line-clamp-2{-webkit-line-clamp:2;-webkit-box-orient:vertical;display:-webkit-box;overflow:hidden}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.inline-flex{display:inline-flex}.table{display:table}.aspect-square{aspect-ratio:1}.size-1\.5{width:calc(var(--spacing) * 1.5);height:calc(var(--spacing) * 1.5)}.size-2{width:calc(var(--spacing) * 2);height:calc(var(--spacing) * 2)}.size-3{width:calc(var(--spacing) * 3);height:calc(var(--spacing) * 3)}.size-3\.5{width:calc(var(--spacing) * 3.5);height:calc(var(--spacing) * 3.5)}.size-4{width:calc(var(--spacing) * 4);height:calc(var(--spacing) * 4)}.size-5{width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.size-6{width:calc(var(--spacing) * 6);height:calc(var(--spacing) * 6)}.size-7{width:calc(var(--spacing) * 7);height:calc(var(--spacing) * 7)}.size-8{width:calc(var(--spacing) * 8);height:calc(var(--spacing) * 8)}.size-9{width:calc(var(--spacing) * 9);height:calc(var(--spacing) * 9)}.size-10{width:calc(var(--spacing) * 10);height:calc(var(--spacing) * 10)}.size-11{width:calc(var(--spacing) * 11);height:calc(var(--spacing) * 11)}.size-12{width:calc(var(--spacing) * 12);height:calc(var(--spacing) * 12)}.size-16{width:calc(var(--spacing) * 16);height:calc(var(--spacing) * 16)}.size-20{width:calc(var(--spacing) * 20);height:calc(var(--spacing) * 20)}.size-28{width:calc(var(--spacing) * 28);height:calc(var(--spacing) * 28)}.size-56{width:calc(var(--spacing) * 56);height:calc(var(--spacing) * 56)}.size-72{width:calc(var(--spacing) * 72);height:calc(var(--spacing) * 72)}.size-\[18px\]{width:18px;height:18px}.h-1\.5{height:calc(var(--spacing) * 1.5)}.h-2{height:calc(var(--spacing) * 2)}.h-6{height:calc(var(--spacing) * 6)}.h-8{height:calc(var(--spacing) * 8)}.h-14{height:calc(var(--spacing) * 14)}.h-16{height:calc(var(--spacing) * 16)}.h-20{height:calc(var(--spacing) * 20)}.h-28{height:calc(var(--spacing) * 28)}.h-auto{height:auto}.h-full{height:100%}.max-h-\[50vh\]{max-height:50vh}.max-h-\[70vh\]{max-height:70vh}.min-h-40{min-height:calc(var(--spacing) * 40)}.min-h-dvh{min-height:100dvh}.w-5{width:calc(var(--spacing) * 5)}.w-10{width:calc(var(--spacing) * 10)}.w-11{width:calc(var(--spacing) * 11)}.w-20{width:calc(var(--spacing) * 20)}.w-28{width:calc(var(--spacing) * 28)}.w-32{width:calc(var(--spacing) * 32)}.w-40{width:calc(var(--spacing) * 40)}.w-72{width:calc(var(--spacing) * 72)}.w-\[96\%\]{width:96%}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:var(--container-2xl)}.max-w-3xl{max-width:var(--container-3xl)}.max-w-28{max-width:calc(var(--spacing) * 28)}.max-w-44{max-width:calc(var(--spacing) * 44)}.max-w-56{max-width:calc(var(--spacing) * 56)}.max-w-\[1200px\]{max-width:1200px}.max-w-\[1400px\]{max-width:1400px}.max-w-md{max-width:var(--container-md)}.max-w-sm{max-width:var(--container-sm)}.max-w-xl{max-width:var(--container-xl)}.min-w-0{min-width:0}.min-w-14{min-width:calc(var(--spacing) * 14)}.min-w-24{min-width:calc(var(--spacing) * 24)}.min-w-48{min-width:calc(var(--spacing) * 48)}.min-w-52{min-width:calc(var(--spacing) * 52)}.flex-1{flex:1}.shrink-0{flex-shrink:0}.origin-top{transform-origin:top}.-translate-x-1\/2{--tw-translate-x:calc(calc(1 / 2 * 100%) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.translate-x-0{--tw-translate-x:0px;translate:var(--tw-translate-x) var(--tw-translate-y)}.translate-x-full{--tw-translate-x:100%;translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-1{--tw-translate-y:calc(var(--spacing) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-4{--tw-translate-y:calc(var(--spacing) * -4);translate:var(--tw-translate-x) var(--tw-translate-y)}.-translate-y-full{--tw-translate-y:-100%;translate:var(--tw-translate-x) var(--tw-translate-y)}.translate-y-6{--tw-translate-y:calc(var(--spacing) * 6);translate:var(--tw-translate-x) var(--tw-translate-y)}.scale-90{--tw-scale-x:90%;--tw-scale-y:90%;--tw-scale-z:90%;scale:var(--tw-scale-x) var(--tw-scale-y)}.scale-95{--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x) var(--tw-scale-y)}.scale-110{--tw-scale-x:110%;--tw-scale-y:110%;--tw-scale-z:110%;scale:var(--tw-scale-x) var(--tw-scale-y)}.-rotate-90{rotate:-90deg}.animate-ping{animation:var(--animate-ping)}.animate-spin{animation:var(--animate-spin)}.cursor-pointer{cursor:pointer}.resize-y{resize:vertical}.\[scrollbar-width\:none\]{scrollbar-width:none}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-col-reverse{flex-direction:column-reverse}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-end{align-items:flex-end}.items-start{align-items:flex-start}.items-stretch{align-items:stretch}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.justify-end{justify-content:flex-end}.gap-0\.5{gap:calc(var(--spacing) * .5)}.gap-1{gap:var(--spacing)}.gap-1\.5{gap:calc(var(--spacing) * 1.5)}.gap-2{gap:calc(var(--spacing) * 2)}.gap-2\.5{gap:calc(var(--spacing) * 2.5)}.gap-3{gap:calc(var(--spacing) * 3)}.gap-4{gap:calc(var(--spacing) * 4)}.gap-5{gap:calc(var(--spacing) * 5)}.gap-6{gap:calc(var(--spacing) * 6)}.gap-8{gap:calc(var(--spacing) * 8)}:where(.space-y-0\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * .5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * .5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-2\.5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 2.5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 2.5) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-4>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 4) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 4) * calc(1 - var(--tw-space-y-reverse)))}:where(.space-y-5>:not(:last-child)){--tw-space-y-reverse:0;margin-block-start:calc(calc(var(--spacing) * 5) * var(--tw-space-y-reverse));margin-block-end:calc(calc(var(--spacing) * 5) * calc(1 - var(--tw-space-y-reverse)))}:where(.-space-x-3>:not(:last-child)){--tw-space-x-reverse:0;margin-inline-start:calc(calc(var(--spacing) * -3) * var(--tw-space-x-reverse));margin-inline-end:calc(calc(var(--spacing) * -3) * calc(1 - var(--tw-space-x-reverse)))}:where(.space-x-reverse>:not(:last-child)){--tw-space-x-reverse:1}:where(.divide-y>:not(:last-child)){--tw-divide-y-reverse:0;border-bottom-style:var(--tw-border-style);border-top-style:var(--tw-border-style);border-top-width:calc(1px * var(--tw-divide-y-reverse));border-bottom-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)))}:where(.divide-line>:not(:last-child)){border-color:var(--c-line)}.self-end{align-self:flex-end}.truncate{text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.overflow-hidden{overflow:hidden}.overflow-visible{overflow:visible}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:var(--radius-2xl)}.rounded-3xl{border-radius:var(--radius-3xl)}.rounded-\[28px\]\!{border-radius:28px!important}.rounded-full{border-radius:2147483647px}.rounded-lg{border-radius:var(--radius-lg)}.rounded-none\!{border-radius:0!important}.rounded-sm{border-radius:var(--radius-sm)}.rounded-xl{border-radius:var(--radius-xl)}.border{border-style:var(--tw-border-style);border-width:1px}.border-0{border-style:var(--tw-border-style);border-width:0}.border-2{border-style:var(--tw-border-style);border-width:2px}.border-s-4{border-inline-start-style:var(--tw-border-style);border-inline-start-width:4px}.border-t{border-top-style:var(--tw-border-style);border-top-width:1px}.border-b{border-bottom-style:var(--tw-border-style);border-bottom-width:1px}.border-b-2{border-bottom-style:var(--tw-border-style);border-bottom-width:2px}.border-dashed{--tw-border-style:dashed;border-style:dashed}.border-brand-500{border-color:var(--color-brand-500)}.border-brick-500{border-color:var(--color-brick-500)}.border-gold-100{border-color:var(--color-gold-100)}.border-gold-400{border-color:var(--color-gold-400)}.border-gold-400\/50{border-color:#f5a62380}@supports (color:color-mix(in lab, red, red)){.border-gold-400\/50{border-color:color-mix(in oklab, var(--color-gold-400) 50%, transparent)}}.border-ink-700{border-color:var(--color-ink-700)}.border-ink-900{border-color:var(--color-ink-900)}.border-line{border-color:var(--c-line)}.border-line-strong{border-color:var(--c-line-strong)}.border-line\/70{border-color:var(--c-line)}@supports (color:color-mix(in lab, red, red)){.border-line\/70{border-color:color-mix(in oklab, var(--c-line) 70%, transparent)}}.border-sky-500{border-color:var(--color-sky-500)}.border-slate-500{border-color:var(--color-slate-500)}.border-white\/10{border-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.border-white\/10{border-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.border-t-transparent{border-top-color:#0000}.bg-bg\/75{background-color:var(--c-bg)}@supports (color:color-mix(in lab, red, red)){.bg-bg\/75{background-color:color-mix(in oklab, var(--c-bg) 75%, transparent)}}.bg-black\/20{background-color:#0003}@supports (color:color-mix(in lab, red, red)){.bg-black\/20{background-color:color-mix(in oklab, var(--color-black) 20%, transparent)}}.bg-brand-50{background-color:var(--color-brand-50)}.bg-brand-500{background-color:var(--color-brand-500)}.bg-brand-500\/10{background-color:#3563ef1a}@supports (color:color-mix(in lab, red, red)){.bg-brand-500\/10{background-color:color-mix(in oklab, var(--color-brand-500) 10%, transparent)}}.bg-brand-600{background-color:var(--color-brand-600)}.bg-brand-600\/30{background-color:#1f4ad84d}@supports (color:color-mix(in lab, red, red)){.bg-brand-600\/30{background-color:color-mix(in oklab, var(--color-brand-600) 30%, transparent)}}.bg-brick-50{background-color:var(--color-brick-50)}.bg-brick-500{background-color:var(--color-brick-500)}.bg-brick-500\/25{background-color:#d64a3740}@supports (color:color-mix(in lab, red, red)){.bg-brick-500\/25{background-color:color-mix(in oklab, var(--color-brick-500) 25%, transparent)}}.bg-gold-50{background-color:var(--color-gold-50)}.bg-gold-50\/50{background-color:#fff8eb80}@supports (color:color-mix(in lab, red, red)){.bg-gold-50\/50{background-color:color-mix(in oklab, var(--color-gold-50) 50%, transparent)}}.bg-gold-300{background-color:var(--color-gold-300)}.bg-gold-400{background-color:var(--color-gold-400)}.bg-gold-400\/10{background-color:#f5a6231a}@supports (color:color-mix(in lab, red, red)){.bg-gold-400\/10{background-color:color-mix(in oklab, var(--color-gold-400) 10%, transparent)}}.bg-gold-400\/20{background-color:#f5a62333}@supports (color:color-mix(in lab, red, red)){.bg-gold-400\/20{background-color:color-mix(in oklab, var(--color-gold-400) 20%, transparent)}}.bg-gold-400\/80{background-color:#f5a623cc}@supports (color:color-mix(in lab, red, red)){.bg-gold-400\/80{background-color:color-mix(in oklab, var(--color-gold-400) 80%, transparent)}}.bg-ink-900{background-color:var(--color-ink-900)}.bg-ink-900\/95{background-color:#0b1730f2}@supports (color:color-mix(in lab, red, red)){.bg-ink-900\/95{background-color:color-mix(in oklab, var(--color-ink-900) 95%, transparent)}}.bg-ink-950\/50{background-color:#060e1f80}@supports (color:color-mix(in lab, red, red)){.bg-ink-950\/50{background-color:color-mix(in oklab, var(--color-ink-950) 50%, transparent)}}.bg-ink-950\/60{background-color:#060e1f99}@supports (color:color-mix(in lab, red, red)){.bg-ink-950\/60{background-color:color-mix(in oklab, var(--color-ink-950) 60%, transparent)}}.bg-line-strong{background-color:var(--c-line-strong)}.bg-sky-50{background-color:var(--color-sky-50)}.bg-sky-400\/20{background-color:#00bcfe33}@supports (color:color-mix(in lab, red, red)){.bg-sky-400\/20{background-color:color-mix(in oklab, var(--color-sky-400) 20%, transparent)}}.bg-sky-500{background-color:var(--color-sky-500)}.bg-slate-500{background-color:var(--color-slate-500)}.bg-surface{background-color:var(--c-surface)}.bg-surface-2{background-color:var(--c-surface-2)}.bg-surface-3{background-color:var(--c-surface-3)}.bg-surface\/70{background-color:var(--c-surface)}@supports (color:color-mix(in lab, red, red)){.bg-surface\/70{background-color:color-mix(in oklab, var(--c-surface) 70%, transparent)}}.bg-surface\/90{background-color:var(--c-surface)}@supports (color:color-mix(in lab, red, red)){.bg-surface\/90{background-color:color-mix(in oklab, var(--c-surface) 90%, transparent)}}.bg-transparent{background-color:#0000}.bg-white\/5{background-color:#ffffff0d}@supports (color:color-mix(in lab, red, red)){.bg-white\/5{background-color:color-mix(in oklab, var(--color-white) 5%, transparent)}}.bg-white\/10{background-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.bg-white\/10{background-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.bg-white\/15{background-color:#ffffff26}@supports (color:color-mix(in lab, red, red)){.bg-white\/15{background-color:color-mix(in oklab, var(--color-white) 15%, transparent)}}.bg-white\/\[0\.06\]{background-color:#ffffff0f}@supports (color:color-mix(in lab, red, red)){.bg-white\/\[0\.06\]{background-color:color-mix(in oklab, var(--color-white) 6%, transparent)}}.bg-gradient-to-br{--tw-gradient-position:to bottom right in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.bg-gradient-to-l{--tw-gradient-position:to left in oklab;background-image:linear-gradient(var(--tw-gradient-stops))}.from-brand-50{--tw-gradient-from:var(--color-brand-50);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-brand-400{--tw-gradient-from:var(--color-brand-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-brand-500{--tw-gradient-from:var(--color-brand-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-brick-400{--tw-gradient-from:var(--color-brick-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-gold-300{--tw-gradient-from:var(--color-gold-300);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-ink-700{--tw-gradient-from:var(--color-ink-700);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-sky-300{--tw-gradient-from:var(--color-sky-300);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-sky-400{--tw-gradient-from:var(--color-sky-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-slate-400{--tw-gradient-from:var(--color-slate-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.from-slate-500{--tw-gradient-from:var(--color-slate-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-brand-400{--tw-gradient-to:var(--color-brand-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-brand-600{--tw-gradient-to:var(--color-brand-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-brand-700{--tw-gradient-to:var(--color-brand-700);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-brick-600{--tw-gradient-to:var(--color-brick-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-gold-400{--tw-gradient-to:var(--color-gold-400);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-gold-500{--tw-gradient-to:var(--color-gold-500);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-ink-900{--tw-gradient-to:var(--color-ink-900);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-ink-950{--tw-gradient-to:var(--color-ink-950);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-sky-600{--tw-gradient-to:var(--color-sky-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-slate-600{--tw-gradient-to:var(--color-slate-600);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-slate-700{--tw-gradient-to:var(--color-slate-700);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.to-surface{--tw-gradient-to:var(--c-surface);--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.fill-fg{fill:var(--c-fg)}.fill-subtle{fill:var(--c-subtle)}.fill-surface-3{fill:var(--c-surface-3)}.stroke-surface-3{stroke:var(--c-surface-3)}.p-1{padding:var(--spacing)}.p-1\.5{padding:calc(var(--spacing) * 1.5)}.p-2{padding:calc(var(--spacing) * 2)}.p-2\.5{padding:calc(var(--spacing) * 2.5)}.p-3{padding:calc(var(--spacing) * 3)}.p-3\.5{padding:calc(var(--spacing) * 3.5)}.p-4{padding:calc(var(--spacing) * 4)}.p-5{padding:calc(var(--spacing) * 5)}.p-6{padding:calc(var(--spacing) * 6)}.px-1{padding-inline:var(--spacing)}.px-2{padding-inline:calc(var(--spacing) * 2)}.px-2\.5{padding-inline:calc(var(--spacing) * 2.5)}.px-3{padding-inline:calc(var(--spacing) * 3)}.px-4{padding-inline:calc(var(--spacing) * 4)}.px-5{padding-inline:calc(var(--spacing) * 5)}.px-6{padding-inline:calc(var(--spacing) * 6)}.py-0\.5{padding-block:calc(var(--spacing) * .5)}.py-1{padding-block:var(--spacing)}.py-1\.5{padding-block:calc(var(--spacing) * 1.5)}.py-2{padding-block:calc(var(--spacing) * 2)}.py-2\.5{padding-block:calc(var(--spacing) * 2.5)}.py-3{padding-block:calc(var(--spacing) * 3)}.py-3\.5{padding-block:calc(var(--spacing) * 3.5)}.py-4{padding-block:calc(var(--spacing) * 4)}.py-6{padding-block:calc(var(--spacing) * 6)}.py-8{padding-block:calc(var(--spacing) * 8)}.py-10{padding-block:calc(var(--spacing) * 10)}.py-14{padding-block:calc(var(--spacing) * 14)}.ps-9{padding-inline-start:calc(var(--spacing) * 9)}.pe-10{padding-inline-end:calc(var(--spacing) * 10)}.pt-2{padding-top:calc(var(--spacing) * 2)}.pt-3{padding-top:calc(var(--spacing) * 3)}.pt-4{padding-top:calc(var(--spacing) * 4)}.pt-5{padding-top:calc(var(--spacing) * 5)}.pt-6{padding-top:calc(var(--spacing) * 6)}.pt-\[12vh\]{padding-top:12vh}.pb-1{padding-bottom:var(--spacing)}.pb-5{padding-bottom:calc(var(--spacing) * 5)}.pb-6{padding-bottom:calc(var(--spacing) * 6)}.pb-28{padding-bottom:calc(var(--spacing) * 28)}.text-center{text-align:center}.text-end{text-align:end}.text-2xl{font-size:var(--text-2xl);line-height:var(--tw-leading,var(--text-2xl--line-height))}.text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.text-4xl{font-size:var(--text-4xl);line-height:var(--tw-leading,var(--text-4xl--line-height))}.text-base{font-size:var(--text-base);line-height:var(--tw-leading,var(--text-base--line-height))}.text-lg{font-size:var(--text-lg);line-height:var(--tw-leading,var(--text-lg--line-height))}.text-sm{font-size:var(--text-sm);line-height:var(--tw-leading,var(--text-sm--line-height))}.text-xs{font-size:var(--text-xs);line-height:var(--tw-leading,var(--text-xs--line-height))}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[12px\]{font-size:12px}.text-\[13px\]{font-size:13px}.leading-5{--tw-leading:calc(var(--spacing) * 5);line-height:calc(var(--spacing) * 5)}.leading-6{--tw-leading:calc(var(--spacing) * 6);line-height:calc(var(--spacing) * 6)}.leading-7{--tw-leading:calc(var(--spacing) * 7);line-height:calc(var(--spacing) * 7)}.leading-8{--tw-leading:calc(var(--spacing) * 8);line-height:calc(var(--spacing) * 8)}.leading-\[1\.35\]{--tw-leading:1.35;line-height:1.35}.leading-tight{--tw-leading:var(--leading-tight);line-height:var(--leading-tight)}.font-black{--tw-font-weight:var(--font-weight-black);font-weight:var(--font-weight-black)}.font-bold{--tw-font-weight:var(--font-weight-bold);font-weight:var(--font-weight-bold)}.font-extrabold{--tw-font-weight:var(--font-weight-extrabold);font-weight:var(--font-weight-extrabold)}.font-medium{--tw-font-weight:var(--font-weight-medium);font-weight:var(--font-weight-medium)}.font-normal{--tw-font-weight:var(--font-weight-normal);font-weight:var(--font-weight-normal)}.font-semibold{--tw-font-weight:var(--font-weight-semibold);font-weight:var(--font-weight-semibold)}.tracking-tight{--tw-tracking:var(--tracking-tight);letter-spacing:var(--tracking-tight)}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.text-brand-600{color:var(--color-brand-600)}.text-brand-700{color:var(--color-brand-700)}.text-brick-400{color:var(--color-brick-400)}.text-brick-500{color:var(--color-brick-500)}.text-brick-600{color:var(--color-brick-600)}.text-fg{color:var(--c-fg)}.text-gold-300{color:var(--color-gold-300)}.text-gold-400{color:var(--color-gold-400)}.text-gold-500{color:var(--color-gold-500)}.text-gold-600{color:var(--color-gold-600)}.text-ink-900{color:var(--color-ink-900)}.text-line{color:var(--c-line)}.text-muted{color:var(--c-muted)}.text-sky-300{color:var(--color-sky-300)}.text-sky-600{color:var(--color-sky-600)}.text-slate-300{color:var(--color-slate-300)}.text-slate-400{color:var(--color-slate-400)}.text-subtle{color:var(--c-subtle)}.text-transparent{color:#0000}.text-white{color:var(--color-white)}.text-white\/50{color:#ffffff80}@supports (color:color-mix(in lab, red, red)){.text-white\/50{color:color-mix(in oklab, var(--color-white) 50%, transparent)}}.lowercase{text-transform:lowercase}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal,) var(--tw-slashed-zero,) var(--tw-numeric-figure,) var(--tw-numeric-spacing,) var(--tw-numeric-fraction,)}.accent-brand-600{accent-color:var(--color-brand-600)}.opacity-0{opacity:0}.opacity-30{opacity:.3}.opacity-40{opacity:.4}.opacity-70{opacity:.7}.shadow-\(--shadow-glow\){--tw-shadow:var(--shadow-glow);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-\(--shadow-lift\){--tw-shadow:var(--shadow-lift);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px var(--tw-shadow-color,#00000040);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px var(--tw-shadow-color,#0000001a), 0 4px 6px -4px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-1{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-2{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.ring-4{--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(4px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.shadow-gold-500\/20{--tw-shadow-color:#d98a0b33}@supports (color:color-mix(in lab, red, red)){.shadow-gold-500\/20{--tw-shadow-color:color-mix(in oklab, color-mix(in oklab, var(--color-gold-500) 20%, transparent) var(--tw-shadow-alpha), transparent)}}.ring-brand-100{--tw-ring-color:var(--color-brand-100)}.ring-brand-400{--tw-ring-color:var(--color-brand-400)}.ring-brand-500\/40{--tw-ring-color:#3563ef66}@supports (color:color-mix(in lab, red, red)){.ring-brand-500\/40{--tw-ring-color:color-mix(in oklab, var(--color-brand-500) 40%, transparent)}}.ring-ink-900{--tw-ring-color:var(--color-ink-900)}.ring-line{--tw-ring-color:var(--c-line)}.ring-surface{--tw-ring-color:var(--c-surface)}.ring-white\/15{--tw-ring-color:#ffffff26}@supports (color:color-mix(in lab, red, red)){.ring-white\/15{--tw-ring-color:color-mix(in oklab, var(--color-white) 15%, transparent)}}.ring-offset-2{--tw-ring-offset-width:2px;--tw-ring-offset-shadow:var(--tw-ring-inset,) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color)}.ring-offset-surface{--tw-ring-offset-color:var(--c-surface)}.blur{--tw-blur:blur(8px);filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.blur-3xl{--tw-blur:blur(var(--blur-3xl));filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.filter{filter:var(--tw-blur,) var(--tw-brightness,) var(--tw-contrast,) var(--tw-grayscale,) var(--tw-hue-rotate,) var(--tw-invert,) var(--tw-saturate,) var(--tw-sepia,) var(--tw-drop-shadow,)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.backdrop-blur-md{--tw-backdrop-blur:blur(var(--blur-md));-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.backdrop-blur-sm{--tw-backdrop-blur:blur(var(--blur-sm));-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.backdrop-blur-xl{--tw-backdrop-blur:blur(var(--blur-xl));-webkit-backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);backdrop-filter:var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,)}.transition{transition-property:color,background-color,border-color,outline-color,text-decoration-color,fill,stroke,--tw-gradient-from,--tw-gradient-via,--tw-gradient-to,opacity,box-shadow,transform,translate,scale,rotate,filter,-webkit-backdrop-filter,backdrop-filter,display,content-visibility,overlay,pointer-events;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-all{transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-opacity{transition-property:opacity;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.transition-transform{transition-property:transform,translate,scale,rotate;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.duration-100{--tw-duration:.1s;transition-duration:.1s}.duration-150{--tw-duration:.15s;transition-duration:.15s}.duration-200{--tw-duration:.2s;transition-duration:.2s}.duration-300{--tw-duration:.3s;transition-duration:.3s}.duration-500{--tw-duration:.5s;transition-duration:.5s}.duration-700{--tw-duration:.7s;transition-duration:.7s}.duration-1000{--tw-duration:1s;transition-duration:1s}.ease-\(--ease-out-expo\){--tw-ease:var(--ease-out-expo);transition-timing-function:var(--ease-out-expo)}.ease-\(--ease-spring\){--tw-ease:var(--ease-spring);transition-timing-function:var(--ease-spring)}.outline-none{--tw-outline-style:none;outline-style:none}@media (hover:hover){.group-hover\:-translate-x-1:is(:where(.group):hover *){--tw-translate-x:calc(var(--spacing) * -1);translate:var(--tw-translate-x) var(--tw-translate-y)}.group-hover\:scale-150:is(:where(.group):hover *){--tw-scale-x:150%;--tw-scale-y:150%;--tw-scale-z:150%;scale:var(--tw-scale-x) var(--tw-scale-y)}}.peer-checked\:scale-110:is(:where(.peer):checked~*){--tw-scale-x:110%;--tw-scale-y:110%;--tw-scale-z:110%;scale:var(--tw-scale-x) var(--tw-scale-y)}.peer-checked\:border-brick-400:is(:where(.peer):checked~*){border-color:var(--color-brick-400)}.peer-checked\:border-sky-400:is(:where(.peer):checked~*){border-color:var(--color-sky-400)}.peer-checked\:bg-brand-600:is(:where(.peer):checked~*){background-color:var(--color-brand-600)}.peer-checked\:bg-brick-50:is(:where(.peer):checked~*){background-color:var(--color-brick-50)}.peer-checked\:bg-ink-900:is(:where(.peer):checked~*){background-color:var(--color-ink-900)}.peer-checked\:bg-sky-50:is(:where(.peer):checked~*){background-color:var(--color-sky-50)}.peer-checked\:text-brick-600:is(:where(.peer):checked~*){color:var(--color-brick-600)}.peer-checked\:text-sky-700:is(:where(.peer):checked~*){color:var(--color-sky-700)}.peer-checked\:text-white:is(:where(.peer):checked~*){color:var(--color-white)}.peer-checked\:ring-2:is(:where(.peer):checked~*){--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.peer-checked\:ring-brand-500:is(:where(.peer):checked~*){--tw-ring-color:var(--color-brand-500)}.peer-checked\:ring-ink-900:is(:where(.peer):checked~*){--tw-ring-color:var(--color-ink-900)}.peer-focus-visible\:ring-2:is(:where(.peer):focus-visible~*){--tw-ring-shadow:var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color,currentcolor);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.placeholder\:text-subtle::placeholder{color:var(--c-subtle)}.after\:absolute:after{content:var(--tw-content);position:absolute}.after\:start-0\.5:after{content:var(--tw-content);inset-inline-start:calc(var(--spacing) * .5)}.after\:top-0\.5:after{content:var(--tw-content);top:calc(var(--spacing) * .5)}.after\:size-5:after{content:var(--tw-content);width:calc(var(--spacing) * 5);height:calc(var(--spacing) * 5)}.after\:rounded-full:after{content:var(--tw-content);border-radius:2147483647px}.after\:bg-white:after{content:var(--tw-content);background-color:var(--color-white)}.after\:shadow:after{content:var(--tw-content);--tw-shadow:0 1px 3px 0 var(--tw-shadow-color,#0000001a), 0 1px 2px -1px var(--tw-shadow-color,#0000001a);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}.after\:transition-all:after{content:var(--tw-content);transition-property:all;transition-timing-function:var(--tw-ease,var(--default-transition-timing-function));transition-duration:var(--tw-duration,var(--default-transition-duration))}.after\:duration-300:after{content:var(--tw-content);--tw-duration:.3s;transition-duration:.3s}.after\:ease-\(--ease-spring\):after{content:var(--tw-content);--tw-ease:var(--ease-spring);transition-timing-function:var(--ease-spring)}.peer-checked\:after\:start-\[22px\]:is(:where(.peer):checked~*):after{content:var(--tw-content);inset-inline-start:22px}.last\:border-0:last-child{border-style:var(--tw-border-style);border-width:0}@media (hover:hover){.hover\:-translate-y-0\.5:hover{--tw-translate-y:calc(var(--spacing) * -.5);translate:var(--tw-translate-x) var(--tw-translate-y)}.hover\:scale-105:hover{--tw-scale-x:105%;--tw-scale-y:105%;--tw-scale-z:105%;scale:var(--tw-scale-x) var(--tw-scale-y)}.hover\:border-brand-400:hover{border-color:var(--color-brand-400)}.hover\:border-brick-400:hover{border-color:var(--color-brick-400)}.hover\:border-line-strong:hover{border-color:var(--c-line-strong)}.hover\:border-white\/20:hover{border-color:#fff3}@supports (color:color-mix(in lab, red, red)){.hover\:border-white\/20:hover{border-color:color-mix(in oklab, var(--color-white) 20%, transparent)}}.hover\:bg-brand-50:hover{background-color:var(--color-brand-50)}.hover\:bg-brand-600\!:hover{background-color:var(--color-brand-600)!important}.hover\:bg-brick-50:hover{background-color:var(--color-brick-50)}.hover\:bg-brick-500:hover{background-color:var(--color-brick-500)}.hover\:bg-surface-2:hover{background-color:var(--c-surface-2)}.hover\:bg-surface-3:hover{background-color:var(--c-surface-3)}.hover\:bg-white\/10:hover{background-color:#ffffff1a}@supports (color:color-mix(in lab, red, red)){.hover\:bg-white\/10:hover{background-color:color-mix(in oklab, var(--color-white) 10%, transparent)}}.hover\:bg-white\/15:hover{background-color:#ffffff26}@supports (color:color-mix(in lab, red, red)){.hover\:bg-white\/15:hover{background-color:color-mix(in oklab, var(--color-white) 15%, transparent)}}.hover\:text-brand-600:hover{color:var(--color-brand-600)}.hover\:text-brick-500:hover{color:var(--color-brick-500)}.hover\:text-fg:hover{color:var(--c-fg)}.hover\:text-white:hover{color:var(--color-white)}.hover\:underline:hover{text-decoration-line:underline}.hover\:shadow-\(--shadow-soft\):hover{--tw-shadow:var(--shadow-soft);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}}.active\:scale-95:active{--tw-scale-x:95%;--tw-scale-y:95%;--tw-scale-z:95%;scale:var(--tw-scale-x) var(--tw-scale-y)}.has-\[\:checked\]\:bg-surface:has(:checked){background-color:var(--c-surface)}.has-\[\:checked\]\:text-fg:has(:checked){color:var(--c-fg)}.has-\[\:checked\]\:shadow-\(--shadow-soft\):has(:checked){--tw-shadow:var(--shadow-soft);box-shadow:var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}@media (width>=40rem){.sm\:col-span-1{grid-column:span 1/span 1}.sm\:col-span-2{grid-column:span 2/span 2}.sm\:block{display:block}.sm\:flex{display:flex}.sm\:inline-flex{display:inline-flex}.sm\:table-cell{display:table-cell}.sm\:w-32{width:calc(var(--spacing) * 32)}.sm\:w-44{width:calc(var(--spacing) * 44)}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:items-end{align-items:flex-end}.sm\:justify-between{justify-content:space-between}.sm\:justify-end{justify-content:flex-end}.sm\:gap-4{gap:calc(var(--spacing) * 4)}.sm\:p-8{padding:calc(var(--spacing) * 8)}.sm\:px-6{padding-inline:calc(var(--spacing) * 6)}.sm\:px-10{padding-inline:calc(var(--spacing) * 10)}.sm\:text-end{text-align:end}.sm\:text-3xl{font-size:var(--text-3xl);line-height:var(--tw-leading,var(--text-3xl--line-height))}.sm\:text-\[28px\]{font-size:28px}}@media (width>=48rem){.md\:table-cell{display:table-cell}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (width>=64rem){.lg\:sticky{position:sticky}.lg\:top-0{top:0}.lg\:top-24{top:calc(var(--spacing) * 24)}.lg\:bottom-6{bottom:calc(var(--spacing) * 6)}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:table-cell{display:table-cell}.lg\:h-dvh{height:100dvh}.lg\:w-\[264px\]{width:264px}.lg\:translate-x-0{--tw-translate-x:0px;translate:var(--tw-translate-x) var(--tw-translate-y)}.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:grid-cols-\[1fr_1\.1fr\]{grid-template-columns:1fr 1.1fr}.lg\:grid-cols-\[1fr_380px\]{grid-template-columns:1fr 380px}.lg\:flex-col{flex-direction:column}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:items-start{align-items:flex-start}.lg\:justify-between{justify-content:space-between}.lg\:self-start{align-self:flex-start}.lg\:p-12{padding:calc(var(--spacing) * 12)}.lg\:px-8{padding-inline:calc(var(--spacing) * 8)}.lg\:ps-6{padding-inline-start:calc(var(--spacing) * 6)}.lg\:pb-12{padding-bottom:calc(var(--spacing) * 12)}}@media (width>=80rem){.xl\:sticky{position:sticky}.xl\:top-24{top:calc(var(--spacing) * 24)}.xl\:order-1{order:1}.xl\:order-2{order:2}.xl\:col-span-2{grid-column:span 2/span 2}.xl\:col-span-3{grid-column:span 3/span 3}.xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.xl\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.xl\:grid-cols-7{grid-template-columns:repeat(7,minmax(0,1fr))}.xl\:grid-cols-\[1fr_320px\]{grid-template-columns:1fr 320px}}@media (width>=96rem){.\32 xl\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.\32 xl\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}.dark\:border-gold-400\/20:where(.dark,.dark *){border-color:#f5a62333}@supports (color:color-mix(in lab, red, red)){.dark\:border-gold-400\/20:where(.dark,.dark *){border-color:color-mix(in oklab, var(--color-gold-400) 20%, transparent)}}.dark\:border-white:where(.dark,.dark *){border-color:var(--color-white)}.dark\:bg-brand-500\/10:where(.dark,.dark *){background-color:#3563ef1a}@supports (color:color-mix(in lab, red, red)){.dark\:bg-brand-500\/10:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brand-500) 10%, transparent)}}.dark\:bg-brand-500\/15:where(.dark,.dark *){background-color:#3563ef26}@supports (color:color-mix(in lab, red, red)){.dark\:bg-brand-500\/15:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brand-500) 15%, transparent)}}.dark\:bg-brick-500\/10:where(.dark,.dark *){background-color:#d64a371a}@supports (color:color-mix(in lab, red, red)){.dark\:bg-brick-500\/10:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-brick-500) 10%, transparent)}}.dark\:bg-gold-400\/5:where(.dark,.dark *){background-color:#f5a6230d}@supports (color:color-mix(in lab, red, red)){.dark\:bg-gold-400\/5:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-gold-400) 5%, transparent)}}.dark\:bg-gold-400\/10:where(.dark,.dark *){background-color:#f5a6231a}@supports (color:color-mix(in lab, red, red)){.dark\:bg-gold-400\/10:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-gold-400) 10%, transparent)}}.dark\:bg-sky-500\/10:where(.dark,.dark *){background-color:#00a5ef1a}@supports (color:color-mix(in lab, red, red)){.dark\:bg-sky-500\/10:where(.dark,.dark *){background-color:color-mix(in oklab, var(--color-sky-500) 10%, transparent)}}.dark\:bg-white:where(.dark,.dark *){background-color:var(--color-white)}.dark\:from-brand-500\/15:where(.dark,.dark *){--tw-gradient-from:#3563ef26}@supports (color:color-mix(in lab, red, red)){.dark\:from-brand-500\/15:where(.dark,.dark *){--tw-gradient-from:color-mix(in oklab, var(--color-brand-500) 15%, transparent)}}.dark\:from-brand-500\/15:where(.dark,.dark *){--tw-gradient-stops:var(--tw-gradient-via-stops,var(--tw-gradient-position), var(--tw-gradient-from) var(--tw-gradient-from-position), var(--tw-gradient-to) var(--tw-gradient-to-position))}.dark\:text-brand-300:where(.dark,.dark *){color:var(--color-brand-300)}.dark\:text-gold-300:where(.dark,.dark *){color:var(--color-gold-300)}.dark\:text-ink-900:where(.dark,.dark *){color:var(--color-ink-900)}.dark\:text-sky-300:where(.dark,.dark *){color:var(--color-sky-300)}.dark\:ring-brand-500\/20:where(.dark,.dark *){--tw-ring-color:#3563ef33}@supports (color:color-mix(in lab, red, red)){.dark\:ring-brand-500\/20:where(.dark,.dark *){--tw-ring-color:color-mix(in oklab, var(--color-brand-500) 20%, transparent)}}.dark\:peer-checked\:bg-brick-500\/10:where(.dark,.dark *):is(:where(.peer):checked~*){background-color:#d64a371a}@supports (color:color-mix(in lab, red, red)){.dark\:peer-checked\:bg-brick-500\/10:where(.dark,.dark *):is(:where(.peer):checked~*){background-color:color-mix(in oklab, var(--color-brick-500) 10%, transparent)}}.dark\:peer-checked\:bg-sky-500\/10:where(.dark,.dark *):is(:where(.peer):checked~*){background-color:#00a5ef1a}@supports (color:color-mix(in lab, red, red)){.dark\:peer-checked\:bg-sky-500\/10:where(.dark,.dark *):is(:where(.peer):checked~*){background-color:color-mix(in oklab, var(--color-sky-500) 10%, transparent)}}.dark\:peer-checked\:bg-white:where(.dark,.dark *):is(:where(.peer):checked~*){background-color:var(--color-white)}.dark\:peer-checked\:text-ink-900:where(.dark,.dark *):is(:where(.peer):checked~*){color:var(--color-ink-900)}.dark\:peer-checked\:text-sky-300:where(.dark,.dark *):is(:where(.peer):checked~*){color:var(--color-sky-300)}@media (hover:hover){.dark\:hover\:bg-brand-500\/15:where(.dark,.dark *):hover{background-color:#3563ef26}@supports (color:color-mix(in lab, red, red)){.dark\:hover\:bg-brand-500\/15:where(.dark,.dark *):hover{background-color:color-mix(in oklab, var(--color-brand-500) 15%, transparent)}}.dark\:hover\:bg-brick-500\/10:where(.dark,.dark *):hover{background-color:#d64a371a}@supports (color:color-mix(in lab, red, red)){.dark\:hover\:bg-brick-500\/10:where(.dark,.dark *):hover{background-color:color-mix(in oklab, var(--color-brick-500) 10%, transparent)}}}@media print{.print\:bg-white{background-color:var(--color-white)}}}:root{--c-bg:#f3f6fb;--c-surface:#fff;--c-surface-2:#f7f9fc;--c-surface-3:#eef2f8;--c-line:#e2e8f1;--c-line-strong:#cfd8e6;--c-fg:#0b1730;--c-muted:#5a6a83;--c-subtle:#8a98ae;--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}.dark{--c-bg:#060d1b;--c-surface:#0b1527;--c-surface-2:#0f1b31;--c-surface-3:#14223b;--c-line:#1a2944;--c-line-strong:#253756;--c-fg:#e7edf7;--c-muted:#93a3bd;--c-subtle:#64758f;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}@keyframes rise{0%{opacity:0;filter:blur(4px);transform:translateY(14px)scale(.985)}to{opacity:1;filter:none;transform:none}}@keyframes fade{0%{opacity:0}to{opacity:1}}@keyframes pop{0%{transform:scale(1)}40%{transform:scale(.95)}to{transform:scale(1)}}@keyframes shake{0%,to{transform:translate(0)}25%{transform:translate(-4px)}75%{transform:translate(4px)}}@keyframes grow-y{0%{transform:translateY(-50%)scaleY(0)}to{transform:translateY(-50%)scaleY(1)}}@keyframes grid-pan{0%{background-position:0 0}to{background-position:32px 32px}}@keyframes beam{0%{inset-inline-start:-30%}60%,to{inset-inline-start:130%}}@keyframes flash-ok{0%{background:#0ea5e940}to{background:0 0}}@keyframes draw{to{stroke-dashoffset:0}}@keyframes bar-grow{0%{transform:scaleY(0)}to{transform:scaleY(1)}}@keyframes float-y{0%,to{transform:translateY(0)}50%{transform:translateY(-8px)}}@keyframes spin-slow{to{transform:rotate(360deg)}}@keyframes toast-in{0%{opacity:0;transform:translateY(16px)scale(.92)}to{opacity:1;transform:none}}.js [data-reveal]{opacity:0}.js [data-reveal].is-in{animation:rise .75s var(--ease-out-expo) both;animation-delay:calc(var(--i,0) * 55ms)}.stagger>*{animation:rise .6s var(--ease-out-expo) both;animation-delay:calc(var(--i,0) * 40ms)}.float{animation:6s ease-in-out infinite float-y}@view-transition{navigation:auto}::view-transition-old(main){animation:.18s reverse both fade}::view-transition-new(main){animation:.45s var(--ease-out-expo) both rise}.vt-main{view-transition-name:main}.vt-sidebar{view-transition-name:sidebar}.vt-topbar{view-transition-name:topbar}@media (prefers-reduced-motion:reduce){*,:before,:after{transition-duration:.001ms!important;animation-duration:.001ms!important;animation-iteration-count:1!important}.js [data-reveal]{opacity:1}}@media print{@page{size:A4 landscape;margin:12mm}body{color:#000!important;background:#fff!important}.no-print{display:none!important}.card{box-shadow:none!important;border-color:#ccc!important}}@property --tw-translate-x{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-y{syntax:"*";inherits:false;initial-value:0}@property --tw-translate-z{syntax:"*";inherits:false;initial-value:0}@property --tw-scale-x{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-y{syntax:"*";inherits:false;initial-value:1}@property --tw-scale-z{syntax:"*";inherits:false;initial-value:1}@property --tw-space-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-space-x-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-divide-y-reverse{syntax:"*";inherits:false;initial-value:0}@property --tw-border-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-gradient-position{syntax:"*";inherits:false}@property --tw-gradient-from{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-via{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-to{syntax:"<color>";inherits:false;initial-value:#0000}@property --tw-gradient-stops{syntax:"*";inherits:false}@property --tw-gradient-via-stops{syntax:"*";inherits:false}@property --tw-gradient-from-position{syntax:"<length-percentage>";inherits:false;initial-value:0%}@property --tw-gradient-via-position{syntax:"<length-percentage>";inherits:false;initial-value:50%}@property --tw-gradient-to-position{syntax:"<length-percentage>";inherits:false;initial-value:100%}@property --tw-leading{syntax:"*";inherits:false}@property --tw-font-weight{syntax:"*";inherits:false}@property --tw-tracking{syntax:"*";inherits:false}@property --tw-ordinal{syntax:"*";inherits:false}@property --tw-slashed-zero{syntax:"*";inherits:false}@property --tw-numeric-figure{syntax:"*";inherits:false}@property --tw-numeric-spacing{syntax:"*";inherits:false}@property --tw-numeric-fraction{syntax:"*";inherits:false}@property --tw-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-shadow-color{syntax:"*";inherits:false}@property --tw-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-inset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-shadow-color{syntax:"*";inherits:false}@property --tw-inset-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-ring-color{syntax:"*";inherits:false}@property --tw-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-inset-ring-color{syntax:"*";inherits:false}@property --tw-inset-ring-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-ring-inset{syntax:"*";inherits:false}@property --tw-ring-offset-width{syntax:"<length>";inherits:false;initial-value:0}@property --tw-ring-offset-color{syntax:"*";inherits:false;initial-value:#fff}@property --tw-ring-offset-shadow{syntax:"*";inherits:false;initial-value:0 0 #0000}@property --tw-blur{syntax:"*";inherits:false}@property --tw-brightness{syntax:"*";inherits:false}@property --tw-contrast{syntax:"*";inherits:false}@property --tw-grayscale{syntax:"*";inherits:false}@property --tw-hue-rotate{syntax:"*";inherits:false}@property --tw-invert{syntax:"*";inherits:false}@property --tw-opacity{syntax:"*";inherits:false}@property --tw-saturate{syntax:"*";inherits:false}@property --tw-sepia{syntax:"*";inherits:false}@property --tw-drop-shadow{syntax:"*";inherits:false}@property --tw-drop-shadow-color{syntax:"*";inherits:false}@property --tw-drop-shadow-alpha{syntax:"<percentage>";inherits:false;initial-value:100%}@property --tw-drop-shadow-size{syntax:"*";inherits:false}@property --tw-backdrop-blur{syntax:"*";inherits:false}@property --tw-backdrop-brightness{syntax:"*";inherits:false}@property --tw-backdrop-contrast{syntax:"*";inherits:false}@property --tw-backdrop-grayscale{syntax:"*";inherits:false}@property --tw-backdrop-hue-rotate{syntax:"*";inherits:false}@property --tw-backdrop-invert{syntax:"*";inherits:false}@property --tw-backdrop-opacity{syntax:"*";inherits:false}@property --tw-backdrop-saturate{syntax:"*";inherits:false}@property --tw-backdrop-sepia{syntax:"*";inherits:false}@property --tw-duration{syntax:"*";inherits:false}@property --tw-ease{syntax:"*";inherits:false}@property --tw-content{syntax:"*";inherits:false;initial-value:""}@property --tw-outline-style{syntax:"*";inherits:false;initial-value:solid}@property --tw-rotate-x{syntax:"*";inherits:false}@property --tw-rotate-y{syntax:"*";inherits:false}@property --tw-rotate-z{syntax:"*";inherits:false}@property --tw-skew-x{syntax:"*";inherits:false}@property --tw-skew-y{syntax:"*";inherits:false}@keyframes spin{to{transform:rotate(360deg)}}@keyframes ping{75%,to{opacity:0;transform:scale(2)}}@keyframes pulse{50%{opacity:.5}}
+
+    </style>
+    <script>
+(function () {
+"use strict";
+
+/* ---------- helpers ---------- */
+var DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+var ARABIC_DIGITS = "٠١٢٣٤٥٦٧٨٩";
+var J = function (e) { return String(e == null ? "" : e).replace(/\d/g, function (d) { return DIGITS[d]; }); };
+var Lo = function (e) {
+  return String(e == null ? "" : e)
+    .replace(/[۰-۹]/g, function (d) { return DIGITS.indexOf(d); })
+    .replace(/[٠-٩]/g, function (d) { return ARABIC_DIGITS.indexOf(d); })
+    .replace("٫", ".");
+};
+var csrf = function () { var m = document.querySelector('meta[name="csrf-token"]'); return m ? m.content : ""; };
+var reducedMotion = function () { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; };
+var store = {
+  get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+  set: function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+};
+var setDark = function (on) { document.documentElement.classList.toggle("dark", on); };
+
+/* ---------- theme ---------- */
+function initTheme() {
+  var t = store.get("theme");
+  setDark(t ? t === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches);
+}
+function themeToggle() {
+  return {
+    dark: document.documentElement.classList.contains("dark"),
+    toggle: function () {
+      var self = this;
+      var apply = function () {
+        self.dark = !self.dark;
+        setDark(self.dark);
+        store.set("theme", self.dark ? "dark" : "light");
+      };
+      if (!document.startViewTransition) return apply();
+      var t = document.startViewTransition(apply);
+      t.ready.catch(function () {});
+      t.finished.catch(function () {});
+    }
+  };
+}
+
+/* ---------- reveal / counters / spotlight ---------- */
+function countUp(el) {
+  var target = parseFloat(el.dataset.count);
+  var decimals = parseInt(el.dataset.decimals || "0", 10);
+  var suffix = el.dataset.suffix || "";
+  var fmt = function (v) { return J(v.toFixed(decimals)).replace(".", "٫") + suffix; };
+  if (isNaN(target) || reducedMotion()) {
+    if (!isNaN(target)) el.textContent = fmt(target);
+    return;
+  }
+  var start = performance.now();
+  var step = function (now) {
+    var p = Math.min((now - start) / 1400, 1);
+    var eased = 1 - Math.pow(1 - p, 4);
+    el.textContent = fmt(target * eased);
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+function initReveal() {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add("is-in");
+        if (en.target.dataset.count !== undefined) countUp(en.target);
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  document.querySelectorAll("[data-reveal]").forEach(function (el, i) {
+    if (!el.style.getPropertyValue("--i")) el.style.setProperty("--i", String(i % 12));
+    io.observe(el);
+  });
+  document.querySelectorAll("[data-count]").forEach(function (el) { io.observe(el); });
+  document.querySelectorAll(".stagger").forEach(function (box) {
+    Array.prototype.slice.call(box.children).forEach(function (c, i) { c.style.setProperty("--i", String(Math.min(i, 16))); });
+  });
+  document.addEventListener("pointermove", function (e) {
+    var t = e.target.closest && e.target.closest(".spotlight");
+    if (!t) return;
+    var r = t.getBoundingClientRect();
+    t.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    t.style.setProperty("--my", (e.clientY - r.top) + "px");
+  }, { passive: true });
+}
+
+/* ---------- charts ---------- */
+var SVGNS = "http://www.w3.org/2000/svg";
+var svgEl = function (tag, attrs) {
+  var n = document.createElementNS(SVGNS, tag);
+  Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); });
+  return n;
+};
+function initCharts() {
+  document.querySelectorAll("[data-chart]").forEach(function (el) {
+    var series = JSON.parse(el.dataset.series || "[]");
+    var type = el.dataset.chart;
+    el.innerHTML = "";
+    if (!series.length || series.every(function (s) { return !s.value; })) {
+      el.innerHTML = '<div class="flex h-full min-h-40 items-center justify-center text-sm text-subtle">' +
+        (el.dataset.empty || "داده‌ای برای نمایش نیست") + "</div>";
+    } else {
+      var fn = { area: areaChart, bars: barChart, donut: donutChart }[type];
+      if (fn) fn(el, series);
+    }
+  });
+}
+function tooltip(host) {
+  var t = document.createElement("div");
+  t.className = "pointer-events-none absolute z-10 -translate-x-1/2 -translate-y-full rounded-lg bg-ink-900 px-2.5 py-1.5 text-xs font-semibold text-white opacity-0 shadow-lg transition-opacity duration-150 dark:bg-white dark:text-ink-900";
+  host.style.position = "relative";
+  host.appendChild(t);
+  return {
+    show: function (x, y, html) { t.innerHTML = html; t.style.left = x + "px"; t.style.top = (y - 10) + "px"; t.style.opacity = "1"; },
+    hide: function () { t.style.opacity = "0"; }
+  };
+}
+function areaChart(host, data) {
+  var pad = { t: 16, r: 8, b: 28, l: 36 };
+  var max = Number(host.dataset.max || 100);
+  var svg = svgEl("svg", { viewBox: "0 0 600 220", "class": "w-full h-auto overflow-visible", role: "img", "aria-label": host.dataset.label || "" });
+  var X = function (i) { return pad.l + i * (600 - pad.l - pad.r) / Math.max(data.length - 1, 1); };
+  var Y = function (v) { return pad.t + (1 - v / max) * (220 - pad.t - pad.b); };
+  var defs = svgEl("defs");
+  var grad = svgEl("linearGradient", { id: "areaFill", x1: 0, y1: 0, x2: 0, y2: 1 });
+  grad.append(svgEl("stop", { offset: "0%", "stop-color": "#3563ef", "stop-opacity": "0.28" }),
+              svgEl("stop", { offset: "100%", "stop-color": "#3563ef", "stop-opacity": "0" }));
+  defs.append(grad);
+  svg.append(defs);
+  [0, 25, 50, 75, 100].forEach(function (g) {
+    var y = Y(g / 100 * max);
+    svg.append(svgEl("line", { x1: pad.l, x2: 600 - pad.r, y1: y, y2: y, stroke: "currentColor", "class": "text-line", "stroke-dasharray": "3 5" }));
+    var tx = svgEl("text", { x: pad.l - 8, y: y + 4, "text-anchor": "end", "class": "fill-subtle text-[11px]" });
+    tx.textContent = J(g / 100 * max);
+    svg.append(tx);
+  });
+  var pts = data.map(function (d, i) { return [X(i), Y(d.value)]; });
+  var d = pts.map(function (p, i) {
+    if (i === 0) return "M" + p[0] + "," + p[1];
+    var prev = pts[i - 1], mid = (prev[0] + p[0]) / 2;
+    return "C" + mid + "," + prev[1] + " " + mid + "," + p[1] + " " + p[0] + "," + p[1];
+  }).join(" ");
+  var area = svgEl("path", { d: d + " L" + pts[pts.length - 1][0] + "," + (220 - pad.b) + " L" + pts[0][0] + "," + (220 - pad.b) + " Z", fill: "url(#areaFill)", style: "animation: fade 1.2s .4s both" });
+  var line = svgEl("path", { d: d, fill: "none", stroke: "#3563ef", "stroke-width": 2.5, "stroke-linecap": "round" });
+  svg.append(area, line);
+  data.forEach(function (item, i) {
+    if (i % Math.ceil(data.length / 7) === 0 || i === data.length - 1) {
+      var tx = svgEl("text", { x: pts[i][0], y: 212, "text-anchor": "middle", "class": "fill-subtle text-[11px]" });
+      tx.textContent = J(item.label);
+      svg.append(tx);
+    }
+  });
+  var dot = svgEl("circle", { r: 5, fill: "#fff", stroke: "#3563ef", "stroke-width": 2.5, opacity: 0 });
+  svg.append(dot);
+  host.append(svg);
+  var len = line.getTotalLength();
+  if (!reducedMotion()) {
+    line.style.strokeDasharray = len;
+    line.style.strokeDashoffset = len;
+    line.style.animation = "draw 1.6s cubic-bezier(.16,1,.3,1) forwards";
+  }
+  var tip = tooltip(host);
+  svg.addEventListener("pointermove", function (ev) {
+    var r = svg.getBoundingClientRect();
+    var vx = (ev.clientX - r.left) / r.width * 600;
+    var idx = Math.round((vx - pad.l) / (600 - pad.l - pad.r) * (data.length - 1));
+    idx = Math.max(0, Math.min(data.length - 1, idx));
+    dot.setAttribute("cx", pts[idx][0]);
+    dot.setAttribute("cy", pts[idx][1]);
+    dot.setAttribute("opacity", 1);
+    tip.show(pts[idx][0] / 600 * r.width, pts[idx][1] / 220 * r.height, J(data[idx].label) + " · " + J(data[idx].value) + "٪");
+  });
+  svg.addEventListener("pointerleave", function () { dot.setAttribute("opacity", 0); tip.hide(); });
+}
+function barChart(host, data) {
+  var pad = { t: 18, b: 30 };
+  var max = Math.max.apply(null, data.map(function (d) { return d.value; }).concat([1]));
+  var svg = svgEl("svg", { viewBox: "0 0 600 220", "class": "w-full h-auto overflow-visible", role: "img", "aria-label": host.dataset.label || "" });
+  var slot = 600 / data.length;
+  var bw = Math.min(56, slot * 0.55);
+  var colors = ["#d64a37", "#f5a623", "#5b86f6", "#1f4ad8", "#1b2f6f"];
+  var tip = tooltip(host);
+  data.forEach(function (d, i) {
+    var h = d.value / max * (220 - pad.t - pad.b);
+    var x = i * slot + (slot - bw) / 2;
+    var y = 220 - pad.b - h;
+    svg.append(svgEl("rect", { x: x, y: pad.t, width: bw, height: 220 - pad.t - pad.b, rx: 10, "class": "fill-surface-3" }));
+    var bar = svgEl("rect", { x: x, y: y, width: bw, height: Math.max(h, 0), rx: 10, fill: colors[i % colors.length],
+      style: "transform-origin: " + (x + bw / 2) + "px " + (220 - pad.b) + "px; animation: bar-grow .9s " + (0.1 + i * 0.08) + "s cubic-bezier(.16,1,.3,1) both" });
+    bar.addEventListener("pointerenter", function () {
+      var r = svg.getBoundingClientRect();
+      tip.show((x + bw / 2) / 600 * r.width, y / 220 * r.height, d.label + ": " + J(d.value) + " نفر");
+    });
+    bar.addEventListener("pointerleave", function () { tip.hide(); });
+    svg.append(bar);
+    var val = svgEl("text", { x: x + bw / 2, y: y - 6, "text-anchor": "middle", "class": "fill-fg text-[12px] font-bold", style: "animation: fade .4s " + (0.5 + i * 0.08) + "s both" });
+    val.textContent = J(d.value);
+    var lab = svgEl("text", { x: x + bw / 2, y: 210, "text-anchor": "middle", "class": "fill-subtle text-[11px]" });
+    lab.textContent = d.label;
+    svg.append(val, lab);
+  });
+  host.append(svg);
+}
+function donutChart(host, data) {
+  var C = 2 * Math.PI * 70;
+  var total = data.reduce(function (a, d) { return a + d.value; }, 0);
+  var svg = svgEl("svg", { viewBox: "0 0 180 180", "class": "w-full max-w-44 h-auto -rotate-90" });
+  svg.append(svgEl("circle", { cx: 90, cy: 90, r: 70, fill: "none", "stroke-width": 18, "class": "stroke-surface-3" }));
+  var offset = 0;
+  data.forEach(function (d, i) {
+    var seg = d.value / total * C;
+    svg.append(svgEl("circle", { cx: 90, cy: 90, r: 70, fill: "none", stroke: d.color, "stroke-width": 18,
+      "stroke-dasharray": Math.max(seg - 3, 0) + " " + C, "stroke-dashoffset": -offset, "stroke-linecap": "butt",
+      style: "opacity:0; animation: fade .6s " + (0.15 + i * 0.12) + "s both" }));
+    offset += seg;
+  });
+  host.append(svg);
+}
+
+/* ---------- toast / confirm ---------- */
+var toastSeq = 0;
+var toastStore = {
+  items: [],
+  push: function (message, type, ms) {
+    var self = this;
+    var t = { id: ++toastSeq, message: message, type: type || "success" };
+    this.items.push(t);
+    setTimeout(function () { self.dismiss(t.id); }, ms || 4200);
+  },
+  dismiss: function (id) { this.items = this.items.filter(function (t) { return t.id !== id; }); }
+};
+var confirmStore = {
+  open: false, title: "", message: "", action: "حذف شود", form: null,
+  ask: function (form) {
+    this.form = form;
+    this.title = form.dataset.confirmTitle || "آیا مطمئن هستید؟";
+    this.message = form.dataset.confirm;
+    this.action = form.dataset.confirmAction || "بله، حذف شود";
+    this.open = true;
+  },
+  accept: function () {
+    var f = this.form;
+    this.open = false;
+    if (f) { f.dataset.confirmed = "1"; f.requestSubmit(); }
+  }
+};
+function initConfirm() {
+  document.addEventListener("submit", function (e) {
+    var f = e.target;
+    if (f.matches && f.matches("form[data-confirm]") && f.dataset.confirmed !== "1") {
+      e.preventDefault();
+      window.Alpine.store("confirm").ask(f);
+    }
+  }, true);
+}
+
+/* ---------- Jalaali (Solar Hijri) calendar ---------- */
+var BREAKS = [-61, 9, 38, 199, 426, 686, 756, 818, 1111, 1181, 1210, 1635, 2060, 2097, 2192, 2262, 2324, 2394, 2456, 3178];
+var MIN_Y = BREAKS[0];
+var MAX_Y = BREAKS[BREAKS.length - 1] - 1;
+function Q(a, b) { return ~~(a / b); }
+function M(a, b) { return a - ~~(a / b) * b; }
+
+function toJalaali(a, b, c) {
+  if (a instanceof Date) return jdnToJalaali(g2d(a.getFullYear(), a.getMonth() + 1, a.getDate()));
+  return jdnToJalaali(g2d(a, b, c));
+}
+function toGregorian(jy, jm, jd) { return d2g(j2d(jy, jm, jd)); }
+function isValidJalaaliDate(y, m, d) { return y >= MIN_Y && y <= MAX_Y && m >= 1 && m <= 12 && d >= 1 && d <= jalaaliMonthLength(y, m); }
+function isLeapJalaaliYear(y) { return leapOf(y) === 0; }
+function jalaaliMonthLength(y, m) { return m <= 6 ? 31 : (m <= 11 || isLeapJalaaliYear(y)) ? 30 : 29; }
+
+function jalCal(jy) {
+  var c = jalCalRaw(jy);
+  return { leap: leapFrom(c.jump, c.n), gy: c.gy, march: c.march };
+}
+function jalCalLite(jy) { var c = jalCalRaw(jy); return { gy: c.gy, march: c.march }; }
+function j2d(jy, jm, jd) {
+  var r = jalCalLite(jy);
+  return g2d(r.gy, 3, r.march) + (jm - 1) * 31 - Q(jm, 7) * (jm - 7) + jd - 1;
+}
+var MIN_JDN = j2d(MIN_Y, 1, 1);
+var MAX_JDN = j2d(MAX_Y, 12, jalaaliMonthLength(MAX_Y, 12));
+function jdnToJalaali(jdn) {
+  if (jdn < MIN_JDN || jdn > MAX_JDN) throw new RangeError("Invalid Julian Day number " + jdn + ": outside the supported Jalaali range [" + MIN_Y + ", " + MAX_Y + "]");
+  var gy = d2g(jdn).gy;
+  var jy = Math.min(gy - 621, MAX_Y);
+  var r = jalCal(jy);
+  var k = jdn - g2d(r.gy, 3, r.march);
+  if (k >= 0) {
+    if (k <= 185) return { jy: jy, jm: 1 + Q(k, 31), jd: M(k, 31) + 1 };
+    k -= 186;
+  } else {
+    --jy; k += 179;
+    if (r.leap === 1) k += 1;
+  }
+  return { jy: jy, jm: 7 + Q(k, 30), jd: M(k, 30) + 1 };
+}
+function g2d(gy, gm, gd) {
+  var d = Q((gy + Q(gm - 8, 6) + 100100) * 1461, 4) + Q(153 * M(gm + 9, 12) + 2, 5) + gd - 34840408;
+  d = d - Q(Q(gy + 100100 + Q(gm - 8, 6), 100) * 3, 4) + 752;
+  return d;
+}
+function d2g(jdn) {
+  var j = 4 * jdn + 139361631;
+  j = j + Q(Q(4 * jdn + 183187720, 146097) * 3, 4) * 4 - 3908;
+  var i = Q(M(j, 1461), 4) * 5 + 308;
+  var gd = Q(M(i, 153), 5) + 1;
+  var gm = M(Q(i, 153), 12) + 1;
+  return { gy: Q(j, 1461) - 100100 + Q(8 - gm, 6), gm: gm, gd: gd };
+}
+function jalCalRaw(jy) {
+  if (!isFinite(jy) || jy < MIN_Y || jy > MAX_Y) throw new RangeError("Invalid Jalaali year " + jy + ": must be a finite number between " + MIN_Y + " and " + MAX_Y + " (inclusive)");
+  var gy = jy + 621, leapJ = -14, jp = BREAKS[0], jm = 0, jump = 0;
+  for (var k = 1; k < BREAKS.length; k += 1) {
+    jm = BREAKS[k];
+    jump = jm - jp;
+    if (jy < jm) break;
+    leapJ = leapJ + Q(jump, 33) * 8 + Q(M(jump, 33), 4);
+    jp = jm;
+  }
+  var n = jy - jp;
+  leapJ = leapJ + Q(n, 33) * 8 + Q(M(n, 33) + 3, 4);
+  if (M(jump, 33) === 4 && jump - n === 4) leapJ += 1;
+  var leapG = Q(gy, 4) - Q((Q(gy, 100) + 1) * 3, 4) - 150;
+  return { gy: gy, march: 20 + leapJ - leapG, jump: jump, n: n };
+}
+function leapFrom(jump, n) {
+  var m = n;
+  if (jump - n < 6) m = n - jump + Q(jump + 4, 33) * 33;
+  var r = M(M(m + 1, 33) - 1, 4);
+  if (r === -1) r = 4;
+  return r;
+}
+function leapOf(jy) {
+  if (!isFinite(jy) || jy < MIN_Y || jy > MAX_Y) throw new RangeError("Invalid Jalaali year " + jy + ": must be a finite number between " + MIN_Y + " and " + MAX_Y + " (inclusive)");
+  var jp = BREAKS[0], jm = 0, jump = 0;
+  for (var i = 1; i < BREAKS.length; i += 1) {
+    jm = BREAKS[i];
+    jump = jm - jp;
+    if (jy < jm) break;
+    jp = jm;
+  }
+  return leapFrom(jump, jy - jp);
+}
+
+/* ماه‌های شمسی افغانستان (هجری شمسی): حمل تا حوت */
+var MONTHS = ["حمل", "ثور", "جوزا", "سرطان", "اسد", "سنبله", "میزان", "عقرب", "قوس", "جدی", "دلو", "حوت"];
+var WEEK = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+var pad2 = function (n) { return String(n).padStart(2, "0"); };
+
+function parseDate(v) {
+  var m = Lo(v).trim().match(/^(\d{4})[\/-](\d{1,2})[\/-](\d{1,2})/);
+  if (!m) return null;
+  var y = +m[1], mo = +m[2], d = +m[3];
+  if (y > 1700) { var j = toJalaali(y, mo, d); return { jy: j.jy, jm: j.jm, jd: j.jd }; }
+  return isValidJalaaliDate(y, mo, d) ? { jy: y, jm: mo, jd: d } : null;
+}
+function jdatepicker(initial) {
+  initial = initial || "";
+  var today = toJalaali(new Date());
+  return {
+    open: false, value: "", view: { jy: today.jy, jm: today.jm }, today: today, months: MONTHS, week: WEEK,
+    init: function () {
+      var p = parseDate(initial);
+      if (p) { this.value = this.format(p); this.view = { jy: p.jy, jm: p.jm }; }
+      else this.value = initial && /\d/.test(initial) ? initial : "";
+    },
+    get selected() { return parseDate(this.value); },
+    format: function (o) { return J(o.jy + "/" + pad2(o.jm) + "/" + pad2(o.jd)); },
+    get title() { return MONTHS[this.view.jm - 1] + " " + J(this.view.jy); },
+    get cells() {
+      var jy = this.view.jy, jm = this.view.jm;
+      var g = toGregorian(jy, jm, 1);
+      var lead = (new Date(g.gy, g.gm - 1, g.gd).getDay() + 1) % 7;
+      var len = jalaaliMonthLength(jy, jm);
+      var a = Array.from({ length: lead }, function () { return null; });
+      for (var i = 1; i <= len; i++) a.push(i);
+      return a;
+    },
+    isSelected: function (d) { var s = this.selected; return s && s.jy === this.view.jy && s.jm === this.view.jm && s.jd === d; },
+    isToday: function (d) { return this.today.jy === this.view.jy && this.today.jm === this.view.jm && this.today.jd === d; },
+    shift: function (n) {
+      var jy = this.view.jy, jm = this.view.jm + n;
+      if (jm < 1) { jm = 12; jy--; }
+      if (jm > 12) { jm = 1; jy++; }
+      this.view = { jy: jy, jm: jm };
+    },
+    pick: function (d) {
+      var self = this;
+      this.value = this.format({ jy: this.view.jy, jm: this.view.jm, jd: d });
+      this.open = false;
+      this.$nextTick(function () { self.$refs.input.dispatchEvent(new Event("change", { bubbles: true })); });
+    },
+    pickToday: function () { this.view = { jy: this.today.jy, jm: this.today.jm }; this.pick(this.today.jd); },
+    clear: function () { this.value = ""; this.open = false; },
+    toggle: function () { var s = this.selected; if (s) this.view = { jy: s.jy, jm: s.jm }; this.open = !this.open; },
+    normalize: function () { var p = parseDate(this.value); if (p) this.value = this.format(p); },
+    faNum: J
+  };
+}
+
+/* ---------- command palette ---------- */
+var PALETTE = [
+  { title: "داشبورد", subtitle: "نمای کلی", url: "/dashboard", type: "nav" },
+  { title: "ثبت حضور و غیاب", subtitle: "جلسه جدید", url: "/attendance/create", type: "action" },
+  { title: "افزودن دانش‌آموز", subtitle: "فرم جدید", url: "/students/create", type: "action" },
+  { title: "ارزشیابی جدید", subtitle: "آزمون، پرسش، پروژه", url: "/assessments/create", type: "action" },
+  { title: "ثبت رفتار", subtitle: "امتیاز مثبت یا منفی", url: "/behavior/create", type: "action" },
+  { title: "تکلیف جدید", subtitle: "تعیین تکلیف", url: "/homeworks/create", type: "action" },
+  { title: "ثبت ارتباط با ولی", subtitle: "تماس، پیامک، جلسه", url: "/contacts/create", type: "action" },
+  { title: "کلاس‌ها", subtitle: "فهرست کلاس‌ها", url: "/classrooms", type: "nav" },
+  { title: "دانش‌آموزان", subtitle: "فهرست کامل", url: "/students", type: "nav" },
+  { title: "برنامه هفتگی", subtitle: "زنگ‌ها", url: "/schedule", type: "nav" }
+];
+function commandPalette(searchUrl) {
+  return {
+    open: false, query: "", results: PALETTE, active: 0, loading: false, timer: null, controller: null,
+    show: function () {
+      var self = this;
+      this.open = true; this.query = ""; this.results = PALETTE; this.active = 0;
+      this.$nextTick(function () { self.$refs.q.focus(); });
+    },
+    onKey: function (e) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); this.open ? (this.open = false) : this.show(); }
+      if (e.key === "/" && !this.open && ["INPUT", "TEXTAREA", "SELECT"].indexOf(document.activeElement && document.activeElement.tagName) === -1) { e.preventDefault(); this.show(); }
+    },
+    search: function () {
+      var self = this;
+      clearTimeout(this.timer);
+      var q = this.query.trim();
+      var local = PALETTE.filter(function (x) { return x.title.indexOf(q) !== -1 || x.subtitle.indexOf(q) !== -1; });
+      if (q.length < 2) { this.results = q ? local : PALETTE; this.active = 0; return; }
+      this.timer = setTimeout(async function () {
+        if (self.controller) self.controller.abort();
+        self.controller = new AbortController();
+        self.loading = true;
+        try {
+          var res = await fetch(searchUrl + "?q=" + encodeURIComponent(q), { headers: { Accept: "application/json" }, signal: self.controller.signal });
+          var data = await res.json();
+          self.results = data.results.concat(local);
+          self.active = 0;
+        } catch (err) {
+          if (err.name !== "AbortError") self.results = local;
+        } finally { self.loading = false; }
+      }, 180);
+    },
+    move: function (n) {
+      var self = this;
+      if (!this.results.length) return;
+      this.active = (this.active + n + this.results.length) % this.results.length;
+      this.$nextTick(function () {
+        var el = self.$refs.list && self.$refs.list.querySelector('[data-active="true"]');
+        if (el) el.scrollIntoView({ block: "nearest" });
+      });
+    },
+    go: function (item) {
+      item = item || this.results[this.active];
+      if (item) window.location.href = item.url;
+    }
+  };
+}
+
+/* ---------- attendance / gradebook / student picker ---------- */
+var STATUS_CYCLE = ["present", "absent", "late", "excused"];
+function attendanceSheet(statuses) {
+  return {
+    statuses: statuses, filter: "all",
+    get counts() { var c = { present: 0, absent: 0, late: 0, excused: 0 }; Object.values(this.statuses).forEach(function (s) { c[s.status]++; }); return c; },
+    get total() { return Object.keys(this.statuses).length; },
+    get rate() { return this.total ? Math.round((this.counts.present + this.counts.late) / this.total * 100) : 0; },
+    cycle: function (id, el) { var cur = this.statuses[id].status; this.set(id, STATUS_CYCLE[(STATUS_CYCLE.indexOf(cur) + 1) % STATUS_CYCLE.length], el); },
+    set: function (id, status, el) {
+      this.statuses[id].status = status;
+      if (el) { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); }
+    },
+    all: function (status) {
+      var self = this;
+      Array.prototype.slice.call(this.$root.querySelectorAll("[data-student]")).forEach(function (el, i) {
+        setTimeout(function () { self.set(el.dataset.student, status, el); }, i * 18);
+      });
+    },
+    visible: function (id) { return this.filter === "all" || this.statuses[id].status === this.filter; },
+    key: function (e, id, el) {
+      var map = { 1: "present", 2: "absent", 3: "late", 4: "excused" };
+      if (map[e.key]) { e.preventDefault(); this.set(id, map[e.key], el); }
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.cycle(id, el); }
+    }
+  };
+}
+function gradebook() {
+  return {
+    saving: 0, lastSaved: null,
+    save: async function (el) {
+      var raw = Lo(el.value).trim();
+      if (raw === el.dataset.original) return;
+      var max = parseFloat(el.dataset.max);
+      var score = raw === "" ? null : Number(raw);
+      if (raw !== "" && (isNaN(score) || score < 0 || score > max)) {
+        el.dataset.state = "error";
+        this.$store.toast.push("نمره باید بین ۰ تا " + J(max) + " باشد.", "error");
+        return;
+      }
+      el.dataset.state = "saving";
+      this.saving++;
+      try {
+        var res = await fetch(el.dataset.url, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json", Accept: "application/json", "X-CSRF-TOKEN": csrf() },
+          body: JSON.stringify({ student_id: Number(el.dataset.student), score: score })
+        });
+        var data = await res.json();
+        if (!res.ok) {
+          var errs = data.errors ? Object.values(data.errors) : [];
+          throw new Error((errs[0] && errs[0][0]) || "خطا در ذخیره نمره");
+        }
+        el.value = data.score === null ? "" : J(data.score).replace(".", "٫");
+        el.dataset.original = data.score === null ? "" : String(data.score);
+        el.classList.toggle("is-low", data.score !== null && data.score / max * 20 < 10);
+        el.dataset.state = "saved";
+        this.lastSaved = new Date();
+        setTimeout(function () { if (el.dataset.state === "saved") el.dataset.state = ""; }, 1200);
+      } catch (err) {
+        el.dataset.state = "error";
+        this.$store.toast.push(err.message, "error");
+      } finally { this.saving--; }
+    },
+    nav: function (e, el) {
+      var row = +el.dataset.row, col = +el.dataset.col;
+      var d = { ArrowDown: [1, 0], Enter: [1, 0], ArrowUp: [-1, 0], ArrowLeft: [0, 1], ArrowRight: [0, -1] }[e.key];
+      if (!d) return;
+      e.preventDefault();
+      var next = this.$root.querySelector('[data-row="' + (row + d[0]) + '"][data-col="' + (col + d[1]) + '"]');
+      if (next) { next.focus(); next.select(); }
+    }
+  };
+}
+function studentPicker(classrooms, classroom, selected) {
+  return {
+    classrooms: classrooms, classroom: classroom, selected: (selected || []).map(Number), query: "",
+    get students() {
+      var self = this;
+      var c = this.classrooms.find(function (x) { return x.id === Number(self.classroom); });
+      var list = c ? c.students : [];
+      return this.query ? list.filter(function (s) { return s.name.indexOf(self.query) !== -1; }) : list;
+    },
+    toggle: function (id) { this.selected = this.selected.indexOf(id) !== -1 ? this.selected.filter(function (x) { return x !== id; }) : this.selected.concat([id]); },
+    toggleAll: function () {
+      var self = this;
+      var ids = this.students.map(function (s) { return s.id; });
+      var all = ids.every(function (id) { return self.selected.indexOf(id) !== -1; });
+      this.selected = all
+        ? this.selected.filter(function (id) { return ids.indexOf(id) === -1; })
+        : Array.from(new Set(this.selected.concat(ids)));
+    },
+    changeClassroom: function () { this.selected = []; }
+  };
+}
+
+/* ---------- boot ---------- */
+initTheme();
+document.addEventListener("alpine:init", function () {
+  var A = window.Alpine;
+  A.store("toast", toastStore);
+  A.store("confirm", confirmStore);
+  A.data("themeToggle", themeToggle);
+  A.data("jdatepicker", jdatepicker);
+  A.data("commandPalette", commandPalette);
+  A.data("attendanceSheet", attendanceSheet);
+  A.data("gradebook", gradebook);
+  A.data("studentPicker", studentPicker);
+});
+document.addEventListener("DOMContentLoaded", function () {
+  initReveal();
+  initCharts();
+  initConfirm();
+  if (window.__toast) window.Alpine.store("toast").push(window.__toast.message, window.__toast.type);
+});
+})();
+
+    </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/focus@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@alpinejs/collapse@3.x.x/dist/cdn.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>            <script>window.__toast = {"type":"success","message":"\u062e\u0648\u0634 \u0622\u0645\u062f\u06cc\u062f\u060c \u0633\u0627\u0631\u0627 \u06a9\u0631\u06cc\u0645\u06cc"};</script>
+    </head>
+<body class="min-h-dvh">
+    <div x-data="{ drawer: false }" class="min-h-dvh lg:flex">
+
+    
+    <div x-cloak x-show="drawer" x-transition.opacity class="fixed inset-0 z-40 bg-ink-950/60 backdrop-blur-sm lg:hidden" @click="drawer = false"></div>
+    <aside :class="drawer ? 'translate-x-0' : 'translate-x-full lg:translate-x-0'"
+        class="vt-sidebar fixed inset-y-0 start-0 z-50 flex w-72 translate-x-full flex-col bg-ink-900 text-white transition-transform duration-500 ease-(--ease-out-expo) lg:sticky lg:top-0 lg:h-dvh lg:w-[264px] lg:translate-x-0">
+        <div class="pointer-events-none absolute inset-0 overflow-hidden">
+            <div class="absolute -top-24 -end-24 size-72 rounded-full bg-brand-600/30 blur-3xl"></div>
+            <div class="absolute -bottom-24 -start-16 size-56 rounded-full bg-gold-400/10 blur-3xl"></div>
+        </div>
+
+        <div class="relative flex h-16 items-center gap-3 px-5">
+            <span class="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-gold-300 to-gold-500 text-ink-900 shadow-lg shadow-gold-500/20">
+                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+            </span>
+            <div class="leading-tight">
+                <p class="text-base font-extrabold">دفتر</p>
+                <p class="text-[11px] text-slate-400">دستیار هوشمند معلم</p>
+            </div>
+            <button class="icon-btn ms-auto text-slate-400 hover:bg-white/10 hover:text-white lg:hidden" @click="drawer = false" aria-label="بستن منو"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+</button>
+        </div>
+
+        <button type="button" @click="$dispatch('palette')" class="relative mx-4 mt-2 flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 text-sm text-slate-400 transition hover:border-white/20 hover:bg-white/10">
+            <svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+ جستجو یا فرمان…
+            <span class="ms-auto flex gap-1"><kbd class="kbd border-white/10 bg-white/10 text-slate-300">⌘</kbd><kbd class="kbd border-white/10 bg-white/10 text-slate-300">K</kbd></span>
+        </button>
+
+        <nav class="relative mt-5 flex-1 space-y-0.5 overflow-y-auto px-4 stagger" aria-label="منوی اصلی">
+                            <a href="https://moallem.melolearn.ir/dashboard" class="nav-link is-active">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+                    داشبورد
+                </a>
+                            <a href="https://moallem.melolearn.ir/classrooms" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+                    کلاس‌ها
+                </a>
+                            <a href="https://moallem.melolearn.ir/students" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+                    دانش‌آموزان
+                </a>
+                            <a href="https://moallem.melolearn.ir/attendance" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    حضور و غیاب
+                </a>
+                            <a href="https://moallem.melolearn.ir/assessments" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg>
+                    ارزشیابی و نمره
+                </a>
+                            <a href="https://moallem.melolearn.ir/behavior" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+                    رفتار و انضباط
+                </a>
+                            <a href="https://moallem.melolearn.ir/homeworks" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+                    تکالیف
+                </a>
+                            <a href="https://moallem.melolearn.ir/contacts" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 00.978-2.025c.09-.457-.133-.901-.467-1.226C3.93 16.178 3 14.189 3 12c0-4.556 4.03-8.25 9-8.25s9 3.694 9 8.25z"/></svg>
+                    ارتباط با اولیا
+                </a>
+                            <a href="https://moallem.melolearn.ir/schedule" class="nav-link">
+                    <svg class="size-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
+                    برنامه هفتگی
+                </a>
+                    </nav>
+
+        <div class="relative m-4 rounded-2xl border border-white/10 bg-white/5 p-3">
+            <div class="flex items-center gap-3">
+                <span class="flex size-10 items-center justify-center rounded-full bg-brand-600 font-bold">س</span>
+                <div class="min-w-0 flex-1 leading-tight">
+                    <p class="truncate text-sm font-semibold">سارا کریمی</p>
+                    <p class="truncate text-[11px] text-slate-400">دبیرستان فرزانگان ۲</p>
+                </div>
+            </div>
+            <div class="mt-3 grid grid-cols-2 gap-2">
+                <a href="https://moallem.melolearn.ir/profile" class="btn btn-sm bg-white/10 text-white hover:bg-white/15"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.324.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 011.37.49l1.296 2.247a1.125 1.125 0 01-.26 1.431l-1.003.827c-.293.24-.438.613-.431.992a6.759 6.759 0 010 .255c-.007.378.138.75.43.99l1.005.828c.424.35.534.954.26 1.43l-1.298 2.247a1.125 1.125 0 01-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.57 6.57 0 01-.22.128c-.331.183-.581.495-.644.869l-.213 1.28c-.09.543-.56.941-1.11.941h-2.594c-.55 0-1.02-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 01-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 01-1.369-.49l-1.297-2.247a1.125 1.125 0 01.26-1.431l1.004-.827c.292-.24.437-.613.43-.992a6.932 6.932 0 010-.255c.007-.378-.138-.75-.43-.99l-1.004-.828a1.125 1.125 0 01-.26-1.43l1.297-2.247a1.125 1.125 0 011.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.087.22-.128.332-.183.582-.495.644-.869l.214-1.281z M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+ حساب</a>
+                <form method="POST" action="https://moallem.melolearn.ir/logout">
+                    <input type="hidden" name="_token" value="Fi0dy4jj9w7EEpIdlMK6sEM3eZmdNV1Za2Thhvxu" autocomplete="off">                    <button class="btn btn-sm w-full bg-white/10 text-white hover:bg-brick-500"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9"/></svg>
+ خروج</button>
+                </form>
+            </div>
+        </div>
+    </aside>
+
+    <div class="flex min-w-0 flex-1 flex-col">
+        
+        <header class="vt-topbar sticky top-0 z-30 border-b border-line/70 bg-bg/75 backdrop-blur-xl">
+            <div class="mx-auto flex h-16 max-w-[1400px] items-center gap-2 px-4 sm:px-6 lg:px-8">
+                <button class="icon-btn lg:hidden" @click="drawer = true" aria-label="باز کردن منو"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"/></svg>
+</button>
+                <div class="hidden text-sm text-muted sm:block">
+                    <span class="font-semibold text-fg">چهارشنبه</span>
+                    <span class="mx-1">·</span>۱۱ قوس ۱۴۰۵
+                </div>
+                <div class="ms-auto flex items-center gap-1">
+                    <button type="button" class="icon-btn" @click="$dispatch('palette')" aria-label="جستجو"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+</button>
+                    <button type="button" class="icon-btn" x-data="themeToggle" @click="toggle()" :aria-label="dark ? 'حالت روشن' : 'حالت تاریک'">
+                        <span x-show="!dark"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/></svg>
+</span>
+                        <span x-show="dark" x-cloak><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+</span>
+                    </button>
+                    <a href="https://moallem.melolearn.ir/attendance/create" class="btn btn-primary ms-1 hidden sm:inline-flex"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+ حضور و غیاب سریع</a>
+                </div>
+            </div>
+        </header>
+
+        <main class="vt-main mx-auto w-full max-w-[1400px] flex-1 px-4 pt-6 pb-28 sm:px-6 lg:px-8 lg:pb-12">
+            <section class="hero mb-6 p-6 sm:p-8" data-reveal>
+        <div class="relative z-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+                <p class="text-sm text-slate-300">چهارشنبه، ۱۱ قوس</p>
+                <h1 class="mt-1 text-2xl font-extrabold sm:text-3xl">عصر بخیر، سارا کریمی</h1>
+                <p class="mt-2 max-w-xl text-sm leading-7 text-slate-300">
+                                            امروز ۱ زنگ کلاس دارید؛ اولین کلاس «نهم ۱» ساعت ۰۹:۱۵.
+                                    </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+                <a href="https://moallem.melolearn.ir/attendance/create" class="btn btn-gold"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+ حضور و غیاب</a>
+                <a href="https://moallem.melolearn.ir/behavior/create" class="btn bg-white/10 text-white hover:bg-white/15"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.563.563 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+ ثبت رفتار</a>
+                <a href="https://moallem.melolearn.ir/assessments/create" class="btn bg-white/10 text-white hover:bg-white/15"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg>
+ ارزشیابی</a>
+            </div>
+        </div>
+
+                    <div class="relative z-10 mt-6 flex gap-3 overflow-x-auto pb-1 [scrollbar-width:none]">
+                                                        <a href="https://moallem.melolearn.ir/attendance/create?classroom=4"
+                        class="group min-w-48 rounded-2xl border p-4 backdrop-blur transition hover:-translate-y-0.5 border-white/10 bg-white/5 hover:bg-white/10">
+                        <div class="flex items-center justify-between text-xs text-slate-300">
+                            <span class="tabular-nums">۰۹:۱۵ – ۱۰:۴۵</span>
+                                                    </div>
+                        <p class="mt-2 font-bold">نهم ۱</p>
+                        <p class="text-xs text-slate-400">کلاس ۳۰۲</p>
+                    </a>
+                            </div>
+            </section>
+
+    
+    <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
+        <div class="card card-hover spotlight p-5" style="--i:1;" data-reveal>
+    <div class="relative flex items-start justify-between">
+        <div>
+            <p class="text-[13px] font-medium text-muted">کلاس‌های فعال</p>
+            <p class="mt-2 text-3xl font-extrabold tracking-tight tabular-nums">
+                                    <span data-count="4" data-decimals="0" data-suffix="">۰</span>
+                            </p>
+        </div>
+        <span class="flex size-11 items-center justify-center rounded-xl bg-surface-3 text-fg"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 00-.491 6.347A48.62 48.62 0 0112 20.904a48.62 48.62 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.636 50.636 0 00-2.658-.813A59.906 59.906 0 0112 3.493a59.903 59.903 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
+</span>
+    </div>
+            <p class="relative mt-3 text-xs text-subtle">در همه سال‌های تحصیلی</p>
+    </div>
+        <div class="card card-hover spotlight p-5" style="--i:2;" data-reveal>
+    <div class="relative flex items-start justify-between">
+        <div>
+            <p class="text-[13px] font-medium text-muted">دانش‌آموزان فعال</p>
+            <p class="mt-2 text-3xl font-extrabold tracking-tight tabular-nums">
+                                    <span data-count="96" data-decimals="0" data-suffix="">۰</span>
+                            </p>
+        </div>
+        <span class="flex size-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+</span>
+    </div>
+            <p class="relative mt-3 text-xs text-subtle">در همه کلاس‌ها</p>
+    </div>
+        <div class="card card-hover spotlight p-5" style="--i:3;" data-reveal>
+    <div class="relative flex items-start justify-between">
+        <div>
+            <p class="text-[13px] font-medium text-muted">نرخ حضور</p>
+            <p class="mt-2 text-3xl font-extrabold tracking-tight tabular-nums">
+                                    <span data-count="93.5" data-decimals="1" data-suffix="٪">۰</span>
+                            </p>
+        </div>
+        <span class="flex size-11 items-center justify-center rounded-xl bg-sky-50 text-sky-600 dark:bg-sky-500/10 dark:text-sky-300"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+</span>
+    </div>
+            <p class="relative mt-3 text-xs text-subtle">حاضر + تأخیر از کل جلسات</p>
+    </div>
+        <div class="card card-hover spotlight p-5" style="--i:4;" data-reveal>
+    <div class="relative flex items-start justify-between">
+        <div>
+            <p class="text-[13px] font-medium text-muted">میانگین وزنی نمرات</p>
+            <p class="mt-2 text-3xl font-extrabold tracking-tight tabular-nums">
+                                    <span data-count="14.88" data-decimals="2" data-suffix="">۰</span>
+                            </p>
+        </div>
+        <span class="flex size-11 items-center justify-center rounded-xl bg-gold-50 text-gold-600 dark:bg-gold-400/10 dark:text-gold-300"><svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+</span>
+    </div>
+            <p class="relative mt-3 text-xs text-subtle">از ۲۰، بر اساس ضریب ارزشیابی‌ها</p>
+    </div>
+    </div>
+
+    
+    <div class="mt-6 grid gap-4 xl:grid-cols-5">
+        <div class="card p-5 xl:col-span-3" data-reveal>
+            <div class="mb-4 flex items-center justify-between">
+                <div>
+                    <h2 class="font-bold">روند حضور</h2>
+                    <p class="text-xs text-muted">درصد حضور در ۱۴ روز اخیرِ ثبت‌شده</p>
+                </div>
+                <span class="badge badge-info">زنده</span>
+            </div>
+            <div data-chart="area" data-series='[{"label":"\u06f0\u06f7\/\u06f0\u06f4","value":92},{"label":"\u06f0\u06f7\/\u06f0\u06f5","value":91.3},{"label":"\u06f0\u06f7\/\u06f0\u06f6","value":92},{"label":"\u06f0\u06f7\/\u06f0\u06f7","value":95.7},{"label":"\u06f0\u06f7\/\u06f0\u06f8","value":92},{"label":"\u06f0\u06f7\/\u06f1\u06f1","value":95.7},{"label":"\u06f0\u06f7\/\u06f1\u06f2","value":90},{"label":"\u06f0\u06f7\/\u06f1\u06f3","value":97.8},{"label":"\u06f0\u06f7\/\u06f1\u06f4","value":96},{"label":"\u06f0\u06f7\/\u06f1\u06f5","value":93.5},{"label":"\u06f0\u06f7\/\u06f1\u06f8","value":94},{"label":"\u06f0\u06f7\/\u06f1\u06f9","value":95.7},{"label":"\u06f0\u06f7\/\u06f2\u06f0","value":90},{"label":"\u06f0\u06f7\/\u06f2\u06f1","value":93.5}]' data-label="نمودار روند حضور" data-empty="هنوز حضور و غیابی ثبت نکرده‌اید."></div>
+        </div>
+        <div class="card p-5 xl:col-span-2" data-reveal>
+            <div class="mb-4">
+                <h2 class="font-bold">توزیع میانگین‌ها</h2>
+                <p class="text-xs text-muted">تعداد دانش‌آموز در هر بازه نمره</p>
+            </div>
+            <div data-chart="bars" data-series='[{"label":"\u0632\u06cc\u0631 \u06f1\u06f0","value":4},{"label":"\u06f1\u06f0 \u062a\u0627 \u06f1\u06f2","value":17},{"label":"\u06f1\u06f2 \u062a\u0627 \u06f1\u06f5","value":26},{"label":"\u06f1\u06f5 \u062a\u0627 \u06f1\u06f7","value":22},{"label":"\u06f1\u06f7 \u062a\u0627 \u06f2\u06f0","value":27}]' data-label="نمودار توزیع نمرات" data-empty="هنوز نمره‌ای ثبت نشده است."></div>
+        </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 lg:grid-cols-3">
+        
+        <div class="card overflow-hidden lg:col-span-2" data-reveal>
+            <div class="flex items-center justify-between border-b border-line px-5 py-4">
+                <div>
+                    <h2 class="flex items-center gap-2 font-bold"><span class="size-2 rounded-full bg-brick-500"></span> نیازمند توجه</h2>
+                    <p class="text-xs text-muted">حضور زیر ۸۰٪، میانگین زیر ۱۲ یا امتیاز رفتاری ۵- و کمتر</p>
+                </div>
+            </div>
+                            <a href="https://moallem.melolearn.ir/students/77" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                    <span class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-bold text-white ring-2 ring-surface shadow-sm from-slate-400 to-slate-600 size-10 text-xs">ک‌ن</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">کوثر نجفی</p>
+                        <p class="truncate text-xs text-muted">نهم ۱</p>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-1">
+                                                    <span class="badge badge-danger">حضور ۷۳٪</span>
+                                                    <span class="badge badge-danger">میانگین ۸٫۲۵</span>
+                                            </div>
+                </a>
+                            <a href="https://moallem.melolearn.ir/students/50" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                    <span class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-bold text-white ring-2 ring-surface shadow-sm from-sky-400 to-sky-600 size-10 text-xs">ک‌ک</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">کوثر کریمی</p>
+                        <p class="truncate text-xs text-muted">هشتم ۲</p>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-1">
+                                                    <span class="badge badge-danger">میانگین ۱۱٫۲۵</span>
+                                                    <span class="badge badge-danger">رفتار -۶</span>
+                                            </div>
+                </a>
+                            <a href="https://moallem.melolearn.ir/students/61" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                    <span class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-bold text-white ring-2 ring-surface shadow-sm from-ink-700 to-ink-900 size-10 text-xs">ا‌ا</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">امیرحسین اکبری</p>
+                        <p class="truncate text-xs text-muted">نهم ۱</p>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-1">
+                                                    <span class="badge badge-danger">میانگین ۱۱٫۰۹</span>
+                                            </div>
+                </a>
+                            <a href="https://moallem.melolearn.ir/students/79" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                    <span class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-bold text-white ring-2 ring-surface shadow-sm from-ink-700 to-ink-900 size-10 text-xs">ا‌ق</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">الینا قاسمی</p>
+                        <p class="truncate text-xs text-muted">نهم ۱</p>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-1">
+                                                    <span class="badge badge-danger">میانگین ۱۱٫۴۴</span>
+                                            </div>
+                </a>
+                            <a href="https://moallem.melolearn.ir/students/20" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                    <span class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-bold text-white ring-2 ring-surface shadow-sm from-sky-400 to-sky-600 size-10 text-xs">ن‌ا</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">نیما احمدی</p>
+                        <p class="truncate text-xs text-muted">هفتم ۱</p>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-1">
+                                                    <span class="badge badge-danger">رفتار -۵</span>
+                                            </div>
+                </a>
+                            <a href="https://moallem.melolearn.ir/students/47" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                    <span class="inline-flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br font-bold text-white ring-2 ring-surface shadow-sm from-slate-400 to-slate-600 size-10 text-xs">ت‌ا</span>
+                    <div class="min-w-0 flex-1">
+                        <p class="truncate text-sm font-semibold">ترانه اکبری</p>
+                        <p class="truncate text-xs text-muted">هشتم ۲</p>
+                    </div>
+                    <div class="flex flex-wrap justify-end gap-1">
+                                                    <span class="badge badge-danger">میانگین ۱۱٫۲۸</span>
+                                            </div>
+                </a>
+                    </div>
+
+        
+        <div class="card overflow-hidden" data-reveal>
+            <div class="flex items-center justify-between border-b border-line px-5 py-4">
+                <h2 class="font-bold">رفتارهای اخیر</h2>
+                <a href="https://moallem.melolearn.ir/behavior" class="text-xs font-semibold text-brand-600 hover:underline">همه</a>
+            </div>
+            <ul class="divide-y divide-line">
+                                    <li class="flex items-center gap-3 px-5 py-3">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-black bg-brick-50 text-brick-500 dark:bg-brick-500/10">
+                            −۳
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">امیرحسین اکبری</p>
+                            <p class="truncate text-xs text-muted">برهم زدن نظم · ۲۱ میزان</p>
+                        </div>
+                    </li>
+                                    <li class="flex items-center gap-3 px-5 py-3">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-black bg-sky-50 text-sky-600 dark:bg-sky-500/10">
+                            +۳
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">سارا کریمی</p>
+                            <p class="truncate text-xs text-muted">خلاقیت · ۲۱ میزان</p>
+                        </div>
+                    </li>
+                                    <li class="flex items-center gap-3 px-5 py-3">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-black bg-sky-50 text-sky-600 dark:bg-sky-500/10">
+                            +۲
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">محدثه شریفی</p>
+                            <p class="truncate text-xs text-muted">کمک به دیگران · ۲۱ میزان</p>
+                        </div>
+                    </li>
+                                    <li class="flex items-center gap-3 px-5 py-3">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-black bg-sky-50 text-sky-600 dark:bg-sky-500/10">
+                            +۱
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">محمدطاها رحیمی</p>
+                            <p class="truncate text-xs text-muted">کمک به دیگران · ۲۱ میزان</p>
+                        </div>
+                    </li>
+                                    <li class="flex items-center gap-3 px-5 py-3">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-black bg-sky-50 text-sky-600 dark:bg-sky-500/10">
+                            +۳
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">ابوالفضل عباسی</p>
+                            <p class="truncate text-xs text-muted">کمک به دیگران · ۲۱ میزان</p>
+                        </div>
+                    </li>
+                                    <li class="flex items-center gap-3 px-5 py-3">
+                        <span class="flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-black bg-brick-50 text-brick-500 dark:bg-brick-500/10">
+                            −۲
+                        </span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">کوثر قاسمی</p>
+                            <p class="truncate text-xs text-muted">نظم و انضباط · ۲۰ میزان</p>
+                        </div>
+                    </li>
+                            </ul>
+        </div>
+    </div>
+
+    <div class="mt-6 grid gap-4 lg:grid-cols-3">
+        
+        <div class="lg:col-span-2" data-reveal>
+            <div class="mb-3 flex items-center justify-between">
+                <h2 class="font-bold">کلاس‌های من</h2>
+                <a href="https://moallem.melolearn.ir/classrooms/create" class="btn btn-ghost btn-sm"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/></svg>
+ کلاس جدید</a>
+            </div>
+            <div class="grid gap-3 sm:grid-cols-2">
+                                    <a href="https://moallem.melolearn.ir/classrooms/5" class="card card-hover spotlight group block overflow-hidden" data-reveal>
+    <div class="relative h-20 overflow-hidden bg-gradient-to-br from-sky-400 to-brand-600">
+        <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .5) 1px, transparent 0); background-size: 14px 14px"></div>
+        <div class="absolute -bottom-8 -start-6 size-28 rounded-full bg-white/15 transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-150"></div>
+        <span class="absolute top-3 end-3 rounded-full bg-black/20 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">۱۴۰۵-۱۴۰۶</span>
+    </div>
+    <div class="relative p-4">
+        <h3 class="truncate font-bold">دهم تجربی</h3>
+        <p class="truncate text-xs text-muted">هندسه · دهم</p>
+        <div class="mt-4 flex items-center justify-between text-xs text-muted">
+            <span class="flex items-center gap-1.5"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+ ۲۲ دانش‌آموز</span>
+            <svg class="size-4 transition-transform duration-300 group-hover:-translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+        </div>
+    </div>
+</a>
+                                    <a href="https://moallem.melolearn.ir/classrooms/4" class="card card-hover spotlight group block overflow-hidden" data-reveal>
+    <div class="relative h-20 overflow-hidden bg-gradient-to-br from-gold-300 to-gold-500">
+        <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .5) 1px, transparent 0); background-size: 14px 14px"></div>
+        <div class="absolute -bottom-8 -start-6 size-28 rounded-full bg-white/15 transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-150"></div>
+        <span class="absolute top-3 end-3 rounded-full bg-black/20 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">۱۴۰۵-۱۴۰۶</span>
+    </div>
+    <div class="relative p-4">
+        <h3 class="truncate font-bold">نهم ۱</h3>
+        <p class="truncate text-xs text-muted">ریاضی · نهم</p>
+        <div class="mt-4 flex items-center justify-between text-xs text-muted">
+            <span class="flex items-center gap-1.5"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+ ۲۴ دانش‌آموز</span>
+            <svg class="size-4 transition-transform duration-300 group-hover:-translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+        </div>
+    </div>
+</a>
+                                    <a href="https://moallem.melolearn.ir/classrooms/3" class="card card-hover spotlight group block overflow-hidden" data-reveal>
+    <div class="relative h-20 overflow-hidden bg-gradient-to-br from-ink-700 to-ink-950">
+        <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .5) 1px, transparent 0); background-size: 14px 14px"></div>
+        <div class="absolute -bottom-8 -start-6 size-28 rounded-full bg-white/15 transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-150"></div>
+        <span class="absolute top-3 end-3 rounded-full bg-black/20 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">۱۴۰۵-۱۴۰۶</span>
+    </div>
+    <div class="relative p-4">
+        <h3 class="truncate font-bold">هشتم ۲</h3>
+        <p class="truncate text-xs text-muted">ریاضی · هشتم</p>
+        <div class="mt-4 flex items-center justify-between text-xs text-muted">
+            <span class="flex items-center gap-1.5"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+ ۲۶ دانش‌آموز</span>
+            <svg class="size-4 transition-transform duration-300 group-hover:-translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+        </div>
+    </div>
+</a>
+                                    <a href="https://moallem.melolearn.ir/classrooms/2" class="card card-hover spotlight group block overflow-hidden" data-reveal>
+    <div class="relative h-20 overflow-hidden bg-gradient-to-br from-brand-500 to-brand-700">
+        <div class="absolute inset-0 opacity-30" style="background-image: radial-gradient(circle at 1px 1px, rgb(255 255 255 / .5) 1px, transparent 0); background-size: 14px 14px"></div>
+        <div class="absolute -bottom-8 -start-6 size-28 rounded-full bg-white/15 transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-150"></div>
+        <span class="absolute top-3 end-3 rounded-full bg-black/20 px-2.5 py-0.5 text-[11px] font-semibold text-white backdrop-blur">۱۴۰۵-۱۴۰۶</span>
+    </div>
+    <div class="relative p-4">
+        <h3 class="truncate font-bold">هفتم ۱</h3>
+        <p class="truncate text-xs text-muted">ریاضی · هفتم</p>
+        <div class="mt-4 flex items-center justify-between text-xs text-muted">
+            <span class="flex items-center gap-1.5"><svg class="size-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+ ۲۸ دانش‌آموز</span>
+            <svg class="size-4 transition-transform duration-300 group-hover:-translate-x-1" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/></svg>
+        </div>
+    </div>
+</a>
+                            </div>
+        </div>
+
+        <div class="space-y-4">
+            <div class="card overflow-hidden" data-reveal>
+                <div class="flex items-center justify-between border-b border-line px-5 py-4">
+                    <h2 class="font-bold">تکالیف در جریان</h2>
+                    <a href="https://moallem.melolearn.ir/homeworks" class="text-xs font-semibold text-brand-600 hover:underline">همه</a>
+                </div>
+                                    <div class="flex flex-col items-center justify-center px-6 py-14 text-center" data-reveal>
+    <div class="relative mb-5">
+        <div class="absolute inset-0 animate-ping rounded-full bg-brand-500/10" style="animation-duration: 2.6s"></div>
+        <div class="relative flex size-16 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-50 to-surface text-brand-600 ring-1 ring-brand-100 dark:from-brand-500/15 dark:ring-brand-500/20">
+            <svg class="size-7" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg>
+        </div>
+    </div>
+    <h3 class="text-base font-bold text-fg">تکلیف بازی ندارید</h3>
+        </div>
+                            </div>
+
+            <div class="card overflow-hidden" data-reveal>
+                <div class="flex items-center justify-between border-b border-line px-5 py-4">
+                    <h2 class="font-bold">پیگیری اولیا</h2>
+                    <a href="https://moallem.melolearn.ir/contacts?state=open" class="text-xs font-semibold text-brand-600 hover:underline">همه</a>
+                </div>
+                                    <a href="https://moallem.melolearn.ir/contacts/4" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                        <span class="size-2 shrink-0 rounded-full bg-brick-500"></span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">افت نمره و غیبت‌های اخیر</p>
+                            <p class="truncate text-xs text-muted">ترانه اکبری</p>
+                        </div>
+                        <span class="text-xs text-muted">۱۹ میزان</span>
+                    </a>
+                                    <a href="https://moallem.melolearn.ir/contacts/7" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                        <span class="size-2 shrink-0 rounded-full bg-brick-500"></span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">افت نمره و غیبت‌های اخیر</p>
+                            <p class="truncate text-xs text-muted">حسام سلطانی</p>
+                        </div>
+                        <span class="text-xs text-muted">۱۹ میزان</span>
+                    </a>
+                                    <a href="https://moallem.melolearn.ir/contacts/8" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                        <span class="size-2 shrink-0 rounded-full bg-brick-500"></span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">افت نمره و غیبت‌های اخیر</p>
+                            <p class="truncate text-xs text-muted">حسام کاظمی</p>
+                        </div>
+                        <span class="text-xs text-muted">۲۱ میزان</span>
+                    </a>
+                                    <a href="https://moallem.melolearn.ir/contacts/2" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                        <span class="size-2 shrink-0 rounded-full bg-brick-500"></span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">افت نمره و غیبت‌های اخیر</p>
+                            <p class="truncate text-xs text-muted">نرگس جعفری</p>
+                        </div>
+                        <span class="text-xs text-muted">۲۲ میزان</span>
+                    </a>
+                                    <a href="https://moallem.melolearn.ir/contacts/6" class="flex items-center gap-3 border-b border-line px-5 py-3 transition last:border-0 hover:bg-surface-2">
+                        <span class="size-2 shrink-0 rounded-full bg-brick-500"></span>
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold">افت نمره و غیبت‌های اخیر</p>
+                            <p class="truncate text-xs text-muted">امیرحسین اکبری</p>
+                        </div>
+                        <span class="text-xs text-muted">۲۴ میزان</span>
+                    </a>
+                            </div>
+        </div>
+    </div>
+        </main>
+    </div>
+
+    
+    <nav class="fixed inset-x-3 bottom-3 z-30 grid grid-cols-5 rounded-2xl border border-line bg-surface/90 p-1.5 shadow-(--shadow-lift) backdrop-blur-xl lg:hidden" aria-label="منوی موبایل">
+                    <a href="https://moallem.melolearn.ir/dashboard" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold transition bg-brand-50 text-brand-700 dark:bg-brand-500/15 dark:text-brand-300">
+                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+داشبورد
+            </a>
+                    <a href="https://moallem.melolearn.ir/attendance" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold transition text-muted">
+                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+حضور
+            </a>
+                    <a href="https://moallem.melolearn.ir/students" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold transition text-muted">
+                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+دانش‌آموزان
+            </a>
+                    <a href="https://moallem.melolearn.ir/assessments" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold transition text-muted">
+                <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0118 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3l1.5 1.5 3-3.75"/></svg>
+ارزشیابی
+            </a>
+                <button type="button" @click="drawer = true" class="flex flex-col items-center gap-0.5 rounded-xl py-1.5 text-[10px] font-semibold text-muted">
+            <svg class="size-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM12.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0zM18.75 12a.75.75 0 11-1.5 0 .75.75 0 011.5 0z"/></svg>
+بیشتر
+        </button>
+    </nav>
+
+    
+    <div x-data="commandPalette('https:\/\/moallem.melolearn.ir\/search')" @keydown.window="onKey($event)" @palette.window="show()">
+        <div x-cloak x-show="open" class="fixed inset-0 z-[60] flex items-start justify-center p-4 pt-[12vh]" @keydown.escape="open = false">
+            <div x-show="open" x-transition.opacity class="absolute inset-0 bg-ink-950/50 backdrop-blur-sm" @click="open = false"></div>
+            <div x-show="open" x-trap.noscroll="open" role="dialog" aria-modal="true" aria-label="جستجو"
+                x-transition:enter="transition duration-300 ease-(--ease-out-expo)" x-transition:enter-start="opacity-0 -translate-y-4 scale-95"
+                x-transition:leave="transition duration-150" x-transition:leave-end="opacity-0 scale-95"
+                class="relative w-full max-w-xl overflow-hidden rounded-3xl border border-line bg-surface shadow-2xl">
+                <div class="flex items-center gap-3 border-b border-line px-5">
+                    <svg class="size-5 text-subtle" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+                    <input x-ref="q" x-model="query" @input="search()" @keydown.arrow-down.prevent="move(1)" @keydown.arrow-up.prevent="move(-1)" @keydown.enter.prevent="go()"
+                        class="h-14 flex-1 bg-transparent text-base outline-none placeholder:text-subtle" placeholder="نام دانش‌آموز، کد ملی، کلاس یا فرمان…" aria-label="عبارت جستجو">
+                    <span x-show="loading" class="size-4 animate-spin rounded-full border-2 border-brand-500 border-t-transparent"></span>
+                    <kbd class="kbd">Esc</kbd>
+                </div>
+                <ul x-ref="list" class="max-h-[50vh] overflow-y-auto p-2" role="listbox">
+                    <template x-for="(item, i) in results" :key="item.url + i">
+                        <li role="option" :aria-selected="i === active" :data-active="i === active" @mouseenter="active = i" @click="go(item)"
+                            class="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 transition"
+                            :class="i === active ? 'bg-brand-50 dark:bg-brand-500/10' : ''">
+                            <span class="flex size-9 items-center justify-center rounded-lg text-xs font-bold"
+                                :class="{ 'bg-brand-600 text-white': item.type === 'student', 'bg-ink-900 text-white dark:bg-white dark:text-ink-900': item.type === 'classroom', 'bg-gold-50 text-gold-600 dark:bg-gold-400/10': item.type === 'action', 'bg-surface-3 text-muted': item.type === 'nav' }"
+                                x-text="{ student: 'د', classroom: 'ک', action: '+', nav: '↵' }[item.type]"></span>
+                            <div class="min-w-0 flex-1">
+                                <p class="truncate text-sm font-semibold" x-text="item.title"></p>
+                                <p class="truncate text-xs text-muted" x-text="item.subtitle"></p>
+                            </div>
+                            <svg class="size-4 text-subtle" x-show="i === active" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/></svg>
+                        </li>
+                    </template>
+                    <li x-show="!results.length && !loading" class="px-3 py-10 text-center text-sm text-muted">نتیجه‌ای پیدا نشد.</li>
+                </ul>
+                <div class="flex items-center gap-4 border-t border-line bg-surface-2 px-5 py-2.5 text-[11px] text-muted">
+                    <span class="flex items-center gap-1"><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> جابه‌جایی</span>
+                    <span class="flex items-center gap-1"><kbd class="kbd">↵</kbd> باز کردن</span>
+                    <span class="flex items-center gap-1"><kbd class="kbd">/</kbd> جستجوی سریع</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    
+    <div class="pointer-events-none fixed inset-x-0 bottom-20 z-[70] flex flex-col items-center gap-2 px-4 lg:bottom-6 lg:items-start lg:ps-6" x-data aria-live="polite">
+        <template x-for="t in $store.toast.items" :key="t.id">
+            <div class="pointer-events-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border border-white/10 bg-ink-900/95 px-4 py-3 text-sm text-white shadow-2xl backdrop-blur-md"
+                style="animation: toast-in .5s var(--ease-spring) both">
+                <span class="flex size-7 shrink-0 items-center justify-center rounded-full"
+                    :class="{ 'bg-sky-400/20 text-sky-300': t.type === 'success', 'bg-brick-500/25 text-brick-400': t.type === 'error', 'bg-gold-400/20 text-gold-300': t.type === 'info' }">
+                    <svg x-show="t.type === 'success'" class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" style="stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s forwards"/></svg>
+                    <span x-show="t.type !== 'success'" class="text-xs font-black">!</span>
+                </span>
+                <p class="flex-1 font-medium leading-6" x-text="t.message"></p>
+                <button type="button" class="text-white/50 hover:text-white" @click="$store.toast.dismiss(t.id)" aria-label="بستن">✕</button>
+            </div>
+        </template>
+    </div>
+
+    
+    <div x-data x-cloak x-show="$store.confirm.open" class="fixed inset-0 z-[80] flex items-end justify-center p-4 sm:items-center" @keydown.escape.window="$store.confirm.open = false">
+        <div x-show="$store.confirm.open" x-transition.opacity.duration.250ms class="absolute inset-0 bg-ink-950/50 backdrop-blur-sm" @click="$store.confirm.open = false"></div>
+        <div x-show="$store.confirm.open" x-trap.noscroll="$store.confirm.open" role="alertdialog" aria-modal="true"
+            x-transition:enter="transition duration-300 ease-(--ease-spring)" x-transition:enter-start="opacity-0 translate-y-6 scale-90"
+            x-transition:leave="transition duration-150" x-transition:leave-end="opacity-0 scale-95"
+            class="relative w-full max-w-md rounded-3xl border border-line bg-surface p-6 shadow-2xl">
+            <div class="flex size-12 items-center justify-center rounded-2xl bg-brick-50 text-brick-500 dark:bg-brick-500/10"><svg class="size-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
+</div>
+            <h2 class="mt-4 text-lg font-bold" x-text="$store.confirm.title"></h2>
+            <p class="mt-1.5 text-sm leading-7 text-muted" x-text="$store.confirm.message"></p>
+            <div class="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+                <button type="button" class="btn btn-secondary" @click="$store.confirm.open = false">انصراف</button>
+                <button type="button" class="btn btn-danger" @click="$store.confirm.accept()" x-text="$store.confirm.action"></button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
