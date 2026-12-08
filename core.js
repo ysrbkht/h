@@ -110,7 +110,7 @@ function emptyData() {
   return { inst: { name: DEFAULT_INST.name, sub: DEFAULT_INST.sub }, settings: {}, classes: [], activeId: null, auditLog: [] };
 }
 function newClass(name) {
-  return { id: uid(), name, teacher: "", time: "", subject: "", students: [], att: {}, dayNotes: {} };
+  return { id: uid(), name, teacher: "", time: "", subject: "", students: [], att: {} };
 }
 function normalizeClass(c) {
   return {
@@ -128,8 +128,7 @@ function normalizeClass(c) {
       phone: String(s.phone || ""),
       note: String(s.note || "")
     })),
-    att: cleanAtt(c.att),
-    dayNotes: c.dayNotes && typeof c.dayNotes === "object" ? c.dayNotes : {}
+    att: cleanAtt(c.att)
   };
 }
 /* settings that older versions stored (WhatsApp) are dropped on load */
@@ -241,7 +240,6 @@ function historyInfo(data) {
       if (!n) return;
       records += n; days.add(iso);
     });
-    Object.keys(c.dayNotes || {}).forEach(iso => days.add(iso));
   });
   days.forEach(iso => { if (!first || iso < first) first = iso; if (!last || iso > last) last = iso; });
   return { first, last, days: days.size, records, classes: (data.classes || []).length, students };
@@ -275,7 +273,6 @@ function mergeData(cur, inc) {
     const have = new Set(c.students.map(s => s.id));
     ic.students.forEach(s => { if (!have.has(s.id)) c.students.push(s); });
     Object.keys(ic.att).forEach(iso => { c.att[iso] = { ...(c.att[iso] || {}), ...ic.att[iso] }; });
-    Object.assign(c.dayNotes, ic.dayNotes);
   });
   return out;
 }
@@ -350,7 +347,7 @@ function buildPayload(remoteJson, dc, dm) {
       const rc = remoteById.get(lc.id);
       if (!rc || dc.has(lc.id)) return lc;
       const keep = Array.isArray(rc.students) ? { name: rc.name ?? lc.name, teacher: rc.teacher ?? lc.teacher, time: rc.time ?? lc.time, subject: rc.subject ?? lc.subject, students: rc.students } : {};
-      return { ...lc, ...keep, att: cleanAtt(rc.att), dayNotes: rc.dayNotes || {} };
+      return { ...lc, ...keep, att: cleanAtt(rc.att) };
     })
   });
 }

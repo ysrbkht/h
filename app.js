@@ -45,7 +45,7 @@ const NAV = {
   roll: { label: "حاضری روزانه", short: "حاضری", title: "حاضری روزانه", sub: "ثبت حضور و غیاب شاگردان", icon: "check" },
   monthly: { label: "گزارش ماهانه", short: "گزارش", title: "گزارش ماهانه", sub: "ماتریس حضور و خروجی PDF و CSV", icon: "chart" },
   classes: { label: "صنف‌ها و شاگردان", short: "صنف‌ها", title: "صنف‌ها و شاگردان", sub: "ساخت صنف، فهرست و ویرایش شاگردان", icon: "users" },
-  teachers: { label: "مدرسان", short: "مدرسان", title: "مدرسان و دسترسی‌ها", sub: "حساب و مجوزهای مدرس؛ دسترسی به صنف از تنظیمات هر صنف", icon: "team" },
+  teachers: { label: "مدرسان", short: "مدرسان", title: "مدرسان و دسترسی‌ها", sub: "حساب مدرس، صنف‌های مجاز و مجوزها", icon: "team" },
   settings: { label: "تنظیمات", short: "تنظیمات", title: "تنظیمات", sub: "مشخصات و پشتیبان‌گیری", icon: "gear" }
 };
 const navItems = () => isAdmin() ? ["dashboard", "roll", "monthly", "classes", "teachers", "settings"] : manageableClasses().length ? ["roll", "classes", "monthly"] : ["roll", "monthly"];
@@ -277,7 +277,6 @@ function vRoll() {
       </div>
       ${segBar(st)}
       <div class="legend">${legend(st)}</div>
-      <input class="input note" data-note placeholder="یادداشت این جلسه (موضوع درس، تکلیف...)" value="${esc(c.dayNotes[iso] || "")}" ${locked ? "disabled" : ""}>
     </section>
     <div class="toolbar sticky-tools">
       <div class="search"><span>${ic("search", 16)}</span><input class="input" type="search" data-search placeholder="جستجوی نام یا شماره اساس" value="${esc(S.roll.q)}" aria-label="جستجوی شاگرد"></div>
@@ -393,7 +392,7 @@ function vTeachers() {
       <button class="btn primary" data-act="new-teacher">${ic("plus", 16)} مدرس جدید</button>
     </div>
     ${S.teachers.length ? `<div class="teacher-grid">${cards}</div>`
-      : emptyState("هنوز مدرسی ثبت نشده", "برای هر مدرس یک حساب جدا بسازید؛ بعد از تنظیمات هر صنف، دسترسی او را بدهید.", '<button class="btn primary" data-act="new-teacher">ساخت اولین حساب</button>')}`;
+      : emptyState("هنوز مدرسی ثبت نشده", "برای هر مدرس یک حساب جدا با صنف‌های مشخص بسازید.", '<button class="btn primary" data-act="new-teacher">ساخت اولین حساب</button>')}`;
 }
 
 function monthOptions(h, pickLast) {
@@ -662,33 +661,44 @@ function loadTeachers() {
   return teachersLoad;
 }
 function teacherForm(t) {
-  const isNew = !t;
+  const isNew = !t, classes = S.data.classes;
+  const sel = new Set(t ? t.classIds || [] : classes.map(c => c.id)), ssel = new Set(t ? t.studentClassIds || [] : []);
+  const classRows = classes.map(c => {
+    const has = sel.has(c.id), stu = has && ssel.has(c.id);
+    return `<div class="acc-row">
+      <div class="acc-who"><strong>${esc(c.name)}</strong></div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="classIds" value="${c.id}"${has ? " checked" : ""}> دسترسی به حاضری</label>
+        <label class="chip"><input type="checkbox" name="studentIds" value="${c.id}"${stu ? " checked" : ""}${has ? "" : " disabled"}> افزودن و ویرایش شاگردان</label>
+      </div></div>`;
+  }).join("");
   const body = fld("نام مدرس *", "name", t?.name) + fld("شماره تماس", "phone", t?.phone) +
     (isNew
       ? fld("ایمیل ورود *", "email", "", "teacher@example.com", "email") +
         `<div class="field"><span>رمز عبور اولیه (حداقل ۶ حرف)</span><div class="row-gap"><input class="input ltr" name="password" value="${genPassword()}" autocomplete="off"><button type="button" class="btn sm ghost" data-act="gen-pw">تولید</button></div></div>`
       : `<p class="muted small" dir="ltr">ایمیل: ${esc(t.email)}</p>`) +
-    `<p class="muted small">صنف‌های این مدرس را از «صنف‌ها و شاگردان ← تنظیمات صنف» تعیین کنید.</p>
+    `<div class="field"><span>صنف‌های مجاز</span>${classes.length ? `<div class="acc-list">${classRows}</div><p class="muted small">همین دسترسی را از «صنف‌ها و شاگردان ← تنظیمات صنف» هم می‌توان داد.</p>` : '<span class="muted">ابتدا یک صنف بسازید.</span>'}</div>
      <div class="field"><span>مجوزها</span><div class="chips">
        <label class="chip"><input type="checkbox" name="canExport"${!t || t.canExport !== false ? " checked" : ""}> خروجی PDF و CSV</label>
        <label class="chip"><input type="checkbox" name="onlyToday"${t?.onlyToday ? " checked" : ""}> فقط ثبت امروز</label>
      </div></div>`;
-  openModal(isNew ? "حساب مدرس جدید" : "ویرایش مدرس", body, {
+  const tform = openModal(isNew ? "حساب مدرس جدید" : "ویرایش مدرس", body, {
     wide: true, onSave: f => {
       const fd = new FormData(f);
       const name = String(fd.get("name") || "").trim();
       if (!name) { toast("نام مدرس را وارد کنید.", "bad"); return false; }
       const perms = { canExport: fd.has("canExport"), onlyToday: fd.has("onlyToday") };
+      const classIds = fd.getAll("classIds"), studentClassIds = fd.getAll("studentIds").filter(id => classIds.includes(id));
       const phone = String(fd.get("phone") || "").trim();
       if (!isNew) {
-        saveTeacher(t.id, { name, phone, ...perms })
-          .then(() => { Object.assign(t, { name, phone, ...perms }); toast("تغییرات ذخیره شد.", "ok"); render(); })
+        saveTeacher(t.id, { name, phone, classIds, studentClassIds, ...perms })
+          .then(() => { Object.assign(t, { name, phone, classIds, studentClassIds, ...perms }); toast("تغییرات ذخیره شد.", "ok"); render(); })
           .catch(e => toast(errMsg(e), "bad"));
         return true;
       }
       const email = String(fd.get("email") || "").trim(), password = String(fd.get("password") || "").trim();
       if (!email || password.length < 6) { toast("ایمیل و رمز عبور (حداقل ۶ حرف) لازم است.", "bad"); return false; }
-      createTeacher({ name, phone, email, password, classIds: [], studentClassIds: [], ...perms })
+      createTeacher({ name, phone, email, password, classIds, studentClassIds, ...perms })
         .then(created => {
           S.teachers = [created, ...(S.teachers || [])];
           render();
@@ -702,6 +712,13 @@ function teacherForm(t) {
         .catch(e => toast(errMsg(e), "bad"));
       return true;
     }
+  });
+  /* "add and edit students" needs access to the class first */
+  tform.addEventListener("change", e => {
+    const t = e.target;
+    if (t.name !== "classIds") return;
+    const s = tform.querySelector(`input[name="studentIds"][value="${CSS.escape(t.value)}"]`);
+    if (s) { s.disabled = !t.checked; if (!t.checked) s.checked = false; }
   });
 }
 async function toggleTeacher(id) {
@@ -778,7 +795,7 @@ function exportAllCsv() {
   const from = jToISO(fy, fm, 1), to = jToISO(ty, tm, jMonthLen(ty, tm));
   if (from > to) { toast("ماه شروع باید پیش از ماه پایان باشد.", "bad"); return; }
   const jstr = iso => { const [y, m, d] = isoToJ(iso); return `${y}/${pad2(m)}/${pad2(d)}`; };
-  const rows = [["صنف", "نام شاگرد", "نام پدر", "شماره اساس", "تاریخ شمسی", "تاریخ میلادی", "روز", "وضعیت", "یادداشت روز"]];
+  const rows = [["صنف", "نام شاگرد", "نام پدر", "شماره اساس", "تاریخ شمسی", "تاریخ میلادی", "روز", "وضعیت"]];
   S.data.classes.forEach(c => {
     const known = new Map(c.students.map(s => [s.id, s]));
     Object.keys(c.att).filter(iso => iso >= from && iso <= to).sort().forEach(iso => {
@@ -786,7 +803,7 @@ function exportAllCsv() {
       const order = c.students.map(s => s.id).filter(id => day[id]).concat(ids.filter(id => !known.has(id)));
       order.forEach(id => {
         const s = known.get(id);
-        rows.push([c.name, s ? s.name : "(شاگرد حذف‌شده)", s ? s.father : "", s ? s.reg : "", jstr(iso), iso, J_DAYS[(gDow(iso) + 1) % 7], STATUS_LABEL[day[id]] || "", c.dayNotes[iso] || ""]);
+        rows.push([c.name, s ? s.name : "(شاگرد حذف‌شده)", s ? s.father : "", s ? s.reg : "", jstr(iso), iso, J_DAYS[(gDow(iso) + 1) % 7], STATUS_LABEL[day[id]] || ""]);
       });
     });
   });
@@ -905,14 +922,6 @@ function bindEvents() {
   document.addEventListener("change", e => {
     const t = e.target;
     if (t.id === "classPick") { S.data.activeId = t.value; render(); return; }
-    if (t.hasAttribute("data-note")) {
-      const c = activeClass();
-      if (!c) return;
-      const val = t.value.trim();
-      if (val) c.dayNotes[S.date] = val; else delete c.dayNotes[S.date];
-      markDirty({ cls: c.id });
-      toast("یادداشت ذخیره شد.", "ok");
-    }
   });
   document.addEventListener("input", e => {
     const t = e.target;
@@ -941,10 +950,10 @@ function bindEvents() {
 }
 
 /* ---------- startup and auth ---------- */
-function applyTheme(t) {
+function applyTheme(t, save = true) {
   const dark = t === "dark";
   document.documentElement.dataset.theme = dark ? "dark" : "light";
-  try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) { /* optional */ }
+  if (save) try { localStorage.setItem(THEME_KEY, dark ? "dark" : "light"); } catch (e) { /* optional */ }
   $("#themeBtn").innerHTML = ic(dark ? "sun" : "moon", 18);
 }
 function showAuth(msg = "") {
@@ -997,7 +1006,7 @@ async function onAuth(user) {
 async function boot() {
   bindEvents();
   $("#logoutBtn").innerHTML = ic("logout", 18);
-  applyTheme(localStorage.getItem(THEME_KEY) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  applyTheme(localStorage.getItem(THEME_KEY) || "light", false); /* day is the default; only the user's own choice is saved */
   $("#loginForm").addEventListener("submit", async e => {
     e.preventDefault();
     const f = e.target, btn = $("#loginBtn");
