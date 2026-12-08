@@ -295,6 +295,14 @@ function activeClass() {
   if (!c && list.length) { c = list[0]; S.data.activeId = c.id; }
   return c || null;
 }
+/* students: a teacher may add and edit students only in classes where the admin enabled it (class settings) */
+const canManageStudents = cid => isAdmin() || ((S.profile?.classIds || []).includes(cid) && (S.profile?.studentClassIds || []).includes(cid));
+const manageableClasses = () => S.data.classes.filter(c => canManageStudents(c.id));
+function managedClass() {
+  if (isAdmin()) return activeClass();
+  const list = manageableClasses();
+  return list.find(x => x.id === S.data.activeId) || list[0] || null;
+}
 const canExport = () => isAdmin() || S.profile?.canExport !== false;
 const dateLocked = iso => !isAdmin() && !!S.profile?.onlyToday && iso !== S.today;
 
@@ -341,7 +349,8 @@ function buildPayload(remoteJson, dc, dm) {
     classes: base.classes.map(lc => {
       const rc = remoteById.get(lc.id);
       if (!rc || dc.has(lc.id)) return lc;
-      return { ...lc, att: cleanAtt(rc.att), dayNotes: rc.dayNotes || {} };
+      const keep = Array.isArray(rc.students) ? { name: rc.name ?? lc.name, teacher: rc.teacher ?? lc.teacher, time: rc.time ?? lc.time, subject: rc.subject ?? lc.subject, students: rc.students } : {};
+      return { ...lc, ...keep, att: cleanAtt(rc.att), dayNotes: rc.dayNotes || {} };
     })
   });
 }
@@ -461,7 +470,7 @@ async function createTeacher(p) {
     const cred = await Au.createUserWithEmailAndPassword(auth2, p.email, p.password);
     const profile = {
       role: "teacher", owner: S.uid, name: p.name, phone: p.phone || "", email: p.email,
-      classIds: p.classIds, active: true,
+      classIds: p.classIds || [], studentClassIds: p.studentClassIds || [], active: true,
       canExport: p.canExport !== false, onlyToday: !!p.onlyToday,
       created: Date.now()
     };

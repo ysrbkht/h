@@ -905,3 +905,10 @@ main { padding: 28px 32px 72px; }
 @media (max-width: 420px) { .export-actions { grid-template-columns: 1fr; } }
 .hero-main { min-width: 0; }
 @media (max-width: 360px) { .bn span { font-size: .64rem; } }
+
+/* class settings: which teachers may open the class and edit its students */
+.acc-list { display: grid; gap: 8px; }
+.acc-row { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); }
+.acc-who { display: flex; align-items: center; gap: 10px; }
+.acc-who strong { font-size: .94rem; }
+.chip:has(input:disabled) { opacity: .5; cursor: not-allowed; }

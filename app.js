@@ -45,12 +45,16 @@ const NAV = {
   roll: { label: "حاضری روزانه", short: "حاضری", title: "حاضری روزانه", sub: "ثبت حضور و غیاب شاگردان", icon: "check" },
   monthly: { label: "گزارش ماهانه", short: "گزارش", title: "گزارش ماهانه", sub: "ماتریس حضور و خروجی PDF و CSV", icon: "chart" },
   classes: { label: "صنف‌ها و شاگردان", short: "صنف‌ها", title: "صنف‌ها و شاگردان", sub: "ساخت صنف، فهرست و ویرایش شاگردان", icon: "users" },
-  teachers: { label: "مدرسان", short: "مدرسان", title: "مدرسان و دسترسی‌ها", sub: "حساب مدرس، صنف‌های مجاز و مجوزها", icon: "team" },
+  teachers: { label: "مدرسان", short: "مدرسان", title: "مدرسان و دسترسی‌ها", sub: "حساب و مجوزهای مدرس؛ دسترسی به صنف از تنظیمات هر صنف", icon: "team" },
   settings: { label: "تنظیمات", short: "تنظیمات", title: "تنظیمات", sub: "مشخصات و پشتیبان‌گیری", icon: "gear" }
 };
-const navItems = () => isAdmin() ? ["dashboard", "roll", "monthly", "classes", "teachers", "settings"] : ["roll", "monthly"];
+const navItems = () => isAdmin() ? ["dashboard", "roll", "monthly", "classes", "teachers", "settings"] : manageableClasses().length ? ["roll", "classes", "monthly"] : ["roll", "monthly"];
+/* a teacher sees the classes page as a plain student list */
+const navMeta = id => id === "classes" && !isAdmin()
+  ? { ...NAV.classes, label: "شاگردان", short: "شاگردان", title: "شاگردان صنف", sub: "افزودن و ویرایش شاگردان صنف‌های شما" }
+  : NAV[id];
 const navBtn = (id, bottom) => {
-  const n = NAV[id], on = S.view === id;
+  const n = navMeta(id), on = S.view === id;
   return `<button type="button" class="${bottom ? "bn" : "nl"}${on ? " active" : ""}" data-view="${id}"${on ? ' aria-current="page"' : ""}>${ic(n.icon, bottom ? 20 : 18)}<span>${esc(bottom ? n.short : n.label)}</span></button>`;
 };
 
@@ -240,8 +244,9 @@ function rollList() {
   if (!c) return "";
   const iso = S.date, locked = dateLocked(iso);
   if (!c.students.length) {
-    return emptyState("این صنف شاگرد ندارد", isAdmin() ? "از بخش صنف‌ها و شاگردان، شاگرد اضافه کنید." : "مدیر باید فهرست شاگردان را تکمیل کند.",
-      isAdmin() ? '<button class="btn primary" data-view="classes">افزودن شاگرد</button>' : "");
+    const mg = canManageStudents(c.id);
+    return emptyState("این صنف شاگرد ندارد", mg ? (isAdmin() ? "از بخش صنف‌ها و شاگردان، شاگرد اضافه کنید." : "از بخش شاگردان، شاگرد اضافه کنید.") : "مدیر باید فهرست شاگردان را تکمیل کند.",
+      mg ? '<button class="btn primary" data-view="classes">افزودن شاگرد</button>' : "");
   }
   const q = S.roll.q.trim().toLowerCase();
   const list = c.students.filter(s => {
@@ -324,10 +329,12 @@ function vMonthly() {
 }
 
 function vClasses() {
-  const c = activeClass();
-  const list = S.data.classes.map(x => `<button type="button" class="pick${c && x.id === c.id ? " active" : ""}" data-act="pick-class" data-cid="${x.id}"><strong>${esc(x.name)}</strong><small>${esc(x.teacher || "بدون مدرس")} · ${fa(x.students.length)} شاگرد</small></button>`).join("");
+  const admin = isAdmin();
+  if (admin && S.teachers === null) loadTeachers(); /* needed for the access section in class settings */
+  const c = managedClass();
+  const list = manageableClasses().map(x => `<button type="button" class="pick${c && x.id === c.id ? " active" : ""}" data-act="pick-class" data-cid="${x.id}"><strong>${esc(x.name)}</strong><small>${esc(x.teacher || "بدون مدرس")} · ${fa(x.students.length)} شاگرد</small></button>`).join("");
   const side = `<section class="card">
-    <div class="card-h"><h2>صنف‌ها</h2><button class="btn sm primary" data-act="new-class">${ic("plus", 15)} صنف</button></div>
+    <div class="card-h"><h2>صنف‌ها</h2>${admin ? `<button class="btn sm primary" data-act="new-class">${ic("plus", 15)} صنف</button>` : ""}</div>
     ${list || '<p class="muted">هنوز صنفی نیست.</p>'}
   </section>`;
   if (!c) return `<div class="split">${side}${noClassState()}</div>`;
@@ -339,14 +346,14 @@ function vClasses() {
     <td data-label="شماره تماس" dir="ltr" class="ph">${esc(fa(s.phone)) || "—"}</td>
     <td class="act">
       <button class="ibtn sm" data-act="edit-student" data-sid="${s.id}" aria-label="ویرایش ${esc(s.name)}">${ic("edit", 15)}</button>
-      <button class="ibtn sm danger" data-act="del-student" data-sid="${s.id}" aria-label="حذف ${esc(s.name)}">${ic("trash", 15)}</button>
+      ${admin ? `<button class="ibtn sm danger" data-act="del-student" data-sid="${s.id}" aria-label="حذف ${esc(s.name)}">${ic("trash", 15)}</button>` : ""}
     </td></tr>`).join("");
   return `<div class="split">${side}
     <div>
       <section class="card">
         <div class="card-h">
           <div><h2>${esc(c.name)}</h2><p class="muted small">${esc(c.teacher || "مدرس ثبت نشده")} · ${esc(c.time || "زمان درس ثبت نشده")}${c.subject ? " · " + esc(c.subject) : ""}</p></div>
-          <div class="row-gap"><button class="btn sm ghost" data-act="edit-class">${ic("edit", 15)} ویرایش صنف</button><button class="btn sm danger" data-act="del-class">${ic("trash", 15)} حذف صنف</button></div>
+          ${admin ? `<div class="row-gap"><button class="btn sm ghost" data-act="edit-class">${ic("gear", 15)} تنظیمات صنف</button><button class="btn sm danger" data-act="del-class">${ic("trash", 15)} حذف صنف</button></div>` : ""}
         </div>
         <div class="card-h">
           <h3 class="sub-h">فهرست شاگردان (${fa(c.students.length)})</h3>
@@ -364,12 +371,14 @@ function vTeachers() {
   const cards = S.teachers.map(t => {
     const names = (t.classIds || []).map(id => cls.find(c => c.id === id)?.name).filter(Boolean);
     const off = t.active === false;
+    const stuNames = (t.studentClassIds || []).filter(id => (t.classIds || []).includes(id)).map(id => cls.find(c => c.id === id)?.name).filter(Boolean);
     return `<article class="tcard${off ? " off" : ""}">
       <header><span class="avatar">${initial(t.name)}</span><div><strong>${esc(t.name)}</strong><small dir="ltr">${esc(t.email)}</small></div><span class="tag ${off ? "bad" : "ok"}">${off ? "غیرفعال" : "فعال"}</span></header>
       <div class="chips">${names.length ? names.map(n => `<span class="chip">${esc(n)}</span>`).join("") : '<span class="muted">بدون صنف</span>'}</div>
       <div class="chips">
         <span class="chip">${t.canExport !== false ? "خروجی: مجاز" : "خروجی: بسته"}</span>
         ${t.onlyToday ? '<span class="chip">فقط امروز</span>' : ""}
+        <span class="chip">${stuNames.length ? "شاگردان: " + esc(stuNames.join("، ")) : "شاگردان: بسته"}</span>
       </div>
       <footer>
         <button class="btn sm ghost" data-act="edit-teacher" data-tid="${t.id}">${ic("edit", 14)} ویرایش</button>
@@ -384,7 +393,7 @@ function vTeachers() {
       <button class="btn primary" data-act="new-teacher">${ic("plus", 16)} مدرس جدید</button>
     </div>
     ${S.teachers.length ? `<div class="teacher-grid">${cards}</div>`
-      : emptyState("هنوز مدرسی ثبت نشده", "برای هر مدرس یک حساب جدا با صنف‌های مشخص بسازید.", '<button class="btn primary" data-act="new-teacher">ساخت اولین حساب</button>')}`;
+      : emptyState("هنوز مدرسی ثبت نشده", "برای هر مدرس یک حساب جدا بسازید؛ بعد از تنظیمات هر صنف، دسترسی او را بدهید.", '<button class="btn primary" data-act="new-teacher">ساخت اولین حساب</button>')}`;
 }
 
 function monthOptions(h, pickLast) {
@@ -437,8 +446,9 @@ const VIEWS = { dashboard: vDashboard, roll: vRoll, monthly: vMonthly, classes: 
 function render() {
   const nav = navItems();
   if (!nav.includes(S.view)) S.view = nav[0];
-  const cur = NAV[S.view];
-  const cl = allowedClasses(), ac = activeClass();
+  const cur = navMeta(S.view);
+  const onStudents = S.view === "classes";
+  const cl = onStudents ? manageableClasses() : allowedClasses(), ac = onStudents ? managedClass() : activeClass();
   $("#instName").textContent = S.data.inst.name;
   $("#instSub").textContent = S.data.inst.sub;
   $("#pageTitle").textContent = cur.title;
@@ -489,11 +499,46 @@ async function copyText(text, okMsg) {
 }
 
 /* ---------- classes and students ---------- */
-function classForm(c) {
+/* which teachers may open this class, and which of them may add and edit its students */
+function accessSection(c) {
+  const ts = (S.teachers || []).filter(t => t.active !== false);
+  if (!ts.length) return `<div class="field"><span>دسترسی مدرسان</span><p class="muted small">هنوز مدرسی ثبت نشده است. از بخش «مدرسان» حساب مدرس بسازید، بعد از همین‌جا به این صنف دسترسی بدهید.</p></div>`;
+  return `<div class="field"><span>دسترسی مدرسان به این صنف</span><div class="acc-list">${ts.map(t => {
+    const has = !!c && (t.classIds || []).includes(c.id), stu = has && (t.studentClassIds || []).includes(c.id);
+    return `<div class="acc-row">
+      <div class="acc-who"><span class="avatar sm">${initial(t.name)}</span><strong>${esc(t.name)}</strong></div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="acc" value="${t.id}"${has ? " checked" : ""}> دسترسی به حاضری</label>
+        <label class="chip"><input type="checkbox" name="stu" value="${t.id}"${stu ? " checked" : ""}${has ? "" : " disabled"}> افزودن و ویرایش شاگردان</label>
+      </div></div>`;
+  }).join("")}</div></div>`;
+}
+async function applyAccess(cid, acc, stu) {
+  const jobs = [];
+  (S.teachers || []).filter(t => t.active !== false).forEach(t => {
+    const ids = new Set(t.classIds || []), sids = new Set(t.studentClassIds || []);
+    const wasA = ids.has(cid), wasS = sids.has(cid);
+    const nowA = acc.has(t.id), nowS = nowA && stu.has(t.id);
+    if (wasA === nowA && wasS === nowS) return;
+    nowA ? ids.add(cid) : ids.delete(cid);
+    nowS ? sids.add(cid) : sids.delete(cid);
+    const patch = { classIds: [...ids], studentClassIds: [...sids] };
+    jobs.push(saveTeacher(t.id, patch).then(() => Object.assign(t, patch)));
+  });
+  if (!jobs.length) return;
+  try { await Promise.all(jobs); toast("دسترسی مدرسان ذخیره شد.", "ok"); }
+  catch (e) { toast(errMsg(e), "bad"); }
+  render();
+}
+async function classForm(c) {
+  if (!isAdmin()) return;
+  if (S.teachers === null) await loadTeachers();
   const isNew = !c;
-  const body = fld("نام صنف *", "name", c?.name, "مثلاً: صنف دهم الف") + fld("نام مدرس", "teacher", c?.teacher) + fld("زمان درس", "time", c?.time, "۸:۰۰ تا ۹:۳۰") + fld("مضمون", "subject", c?.subject);
-  openModal(isNew ? "صنف جدید" : "ویرایش صنف", body, {
+  const body = fld("نام صنف *", "name", c?.name, "مثلاً: صنف دهم الف") + fld("نام مدرس", "teacher", c?.teacher) + fld("زمان درس", "time", c?.time, "۸:۰۰ تا ۹:۳۰") + fld("مضمون", "subject", c?.subject) + accessSection(c);
+  const form = openModal(isNew ? "صنف جدید" : "تنظیمات صنف", body, {
+    wide: true,
     onSave: f => {
+      const fd = new FormData(f), acc = new Set(fd.getAll("acc")), stu = new Set(fd.getAll("stu"));
       const v = fields(f);
       if (!v.name) { toast("نام صنف را وارد کنید.", "bad"); return false; }
       if (isNew) {
@@ -504,18 +549,28 @@ function classForm(c) {
         addAudit("ایجاد صنف", nc.name);
         markDirty({ cls: nc.id, meta: true });
         toast("صنف ساخته شد.", "ok");
+        applyAccess(nc.id, acc, stu);
       } else {
         Object.assign(c, { name: v.name, teacher: v.teacher || "", time: v.time || "", subject: v.subject || "" });
         addAudit("ویرایش صنف", c.name);
         markDirty({ cls: c.id, meta: true });
         toast("صنف ویرایش شد.", "ok");
+        applyAccess(c.id, acc, stu);
       }
       render();
       return true;
     }
   });
+  /* "add and edit students" needs access to the class first */
+  form.addEventListener("change", e => {
+    const t = e.target;
+    if (t.name !== "acc") return;
+    const s = form.querySelector(`input[name="stu"][value="${t.value}"]`);
+    if (s) { s.disabled = !t.checked; if (!t.checked) s.checked = false; }
+  });
 }
 function deleteClass() {
+  if (!isAdmin()) return;
   const c = activeClass();
   if (!c) return;
   confirmBox("حذف صنف", `صنف «${c.name}» با همه شاگردان و سوابق حاضری حذف شود؟`, "حذف کامل", () => {
@@ -528,11 +583,12 @@ function deleteClass() {
   }, true);
 }
 function studentForm(s) {
-  const c = activeClass();
-  if (!c) return;
+  const c = managedClass();
+  if (!c || !canManageStudents(c.id)) return;
   const isNew = !s;
-  const moveTo = S.data.classes.length > 1
-    ? `<label class="field"><span>صنف</span><select class="input" name="cls">${S.data.classes.map(x => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>` : "";
+  const dests = manageableClasses();
+  const moveTo = dests.length > 1
+    ? `<label class="field"><span>صنف</span><select class="input" name="cls">${dests.map(x => `<option value="${x.id}"${x.id === c.id ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>` : "";
   openModal(isNew ? "شاگرد جدید" : "ویرایش شاگرد",
     fld("نام و تخلص *", "name", s?.name) + fld("نام پدر", "father", s?.father) +
     `<div class="two">${fld("شماره اساس", "reg", s?.reg)}${fld("نمبر امتحان", "ex", s?.ex)}</div>` +
@@ -541,7 +597,7 @@ function studentForm(s) {
       onSave: f => {
         const v = fields(f);
         if (!v.name) { toast("نام شاگرد را وارد کنید.", "bad"); return false; }
-        const dest = S.data.classes.find(x => x.id === (v.cls || c.id)) || c;
+        const dest = dests.find(x => x.id === (v.cls || c.id)) || c;
         const rec = { id: s?.id || uid(), name: v.name, father: v.father || "", reg: v.reg || "", ex: v.ex || "", phone: v.phone || "", note: v.note || "" };
         if (!isNew && dest.id === c.id) Object.assign(s, rec);
         else {
@@ -558,8 +614,8 @@ function studentForm(s) {
     });
 }
 function bulkForm() {
-  const c = activeClass();
-  if (!c) return;
+  const c = managedClass();
+  if (!c || !canManageStudents(c.id)) return;
   openModal("افزودن گروهی شاگردان",
     `<p class="muted small">هر شاگرد در یک سطر: نام، نام پدر، شماره اساس، شماره تماس (با ویرگول جدا کنید).</p>
      <label class="field"><span>فهرست</span><textarea class="input area" name="list" rows="8" placeholder="احمد کریمی, محمود, 101, 0700123456"></textarea></label>`,
@@ -581,6 +637,7 @@ function bulkForm() {
     });
 }
 function deleteStudent(sid) {
+  if (!isAdmin()) return;
   const c = activeClass();
   const s = c?.students.find(x => x.id === sid);
   if (!s) return;
@@ -594,23 +651,24 @@ function deleteStudent(sid) {
 }
 
 /* ---------- teachers ---------- */
-let teachersBusy = false;
-async function loadTeachers() {
-  if (teachersBusy) return;
-  teachersBusy = true;
-  try { S.teachers = await fetchTeachers(); }
-  catch (e) { console.error(e); S.teachers = []; toast("بارگذاری مدرسان انجام نشد.", "bad"); }
-  finally { teachersBusy = false; render(); }
+let teachersLoad = null;
+function loadTeachers() {
+  if (teachersLoad) return teachersLoad;
+  teachersLoad = (async () => {
+    try { S.teachers = await fetchTeachers(); }
+    catch (e) { console.error(e); S.teachers = []; toast("بارگذاری مدرسان انجام نشد.", "bad"); }
+    finally { teachersLoad = null; render(); }
+  })();
+  return teachersLoad;
 }
 function teacherForm(t) {
-  const isNew = !t, classes = S.data.classes;
-  const sel = new Set(t ? t.classIds || [] : classes.map(c => c.id));
+  const isNew = !t;
   const body = fld("نام مدرس *", "name", t?.name) + fld("شماره تماس", "phone", t?.phone) +
     (isNew
       ? fld("ایمیل ورود *", "email", "", "teacher@example.com", "email") +
         `<div class="field"><span>رمز عبور اولیه (حداقل ۶ حرف)</span><div class="row-gap"><input class="input ltr" name="password" value="${genPassword()}" autocomplete="off"><button type="button" class="btn sm ghost" data-act="gen-pw">تولید</button></div></div>`
       : `<p class="muted small" dir="ltr">ایمیل: ${esc(t.email)}</p>`) +
-    `<div class="field"><span>صنف‌های مجاز</span><div class="chips">${classes.map(c => `<label class="chip"><input type="checkbox" name="classIds" value="${c.id}"${sel.has(c.id) ? " checked" : ""}> ${esc(c.name)}</label>`).join("") || '<span class="muted">ابتدا یک صنف بسازید.</span>'}</div></div>
+    `<p class="muted small">صنف‌های این مدرس را از «صنف‌ها و شاگردان ← تنظیمات صنف» تعیین کنید.</p>
      <div class="field"><span>مجوزها</span><div class="chips">
        <label class="chip"><input type="checkbox" name="canExport"${!t || t.canExport !== false ? " checked" : ""}> خروجی PDF و CSV</label>
        <label class="chip"><input type="checkbox" name="onlyToday"${t?.onlyToday ? " checked" : ""}> فقط ثبت امروز</label>
@@ -621,17 +679,16 @@ function teacherForm(t) {
       const name = String(fd.get("name") || "").trim();
       if (!name) { toast("نام مدرس را وارد کنید.", "bad"); return false; }
       const perms = { canExport: fd.has("canExport"), onlyToday: fd.has("onlyToday") };
-      const classIds = fd.getAll("classIds");
       const phone = String(fd.get("phone") || "").trim();
       if (!isNew) {
-        saveTeacher(t.id, { name, phone, classIds, ...perms })
-          .then(() => { Object.assign(t, { name, phone, classIds, ...perms }); toast("تغییرات ذخیره شد.", "ok"); render(); })
+        saveTeacher(t.id, { name, phone, ...perms })
+          .then(() => { Object.assign(t, { name, phone, ...perms }); toast("تغییرات ذخیره شد.", "ok"); render(); })
           .catch(e => toast(errMsg(e), "bad"));
         return true;
       }
       const email = String(fd.get("email") || "").trim(), password = String(fd.get("password") || "").trim();
       if (!email || password.length < 6) { toast("ایمیل و رمز عبور (حداقل ۶ حرف) لازم است.", "bad"); return false; }
-      createTeacher({ name, phone, email, password, classIds, ...perms })
+      createTeacher({ name, phone, email, password, classIds: [], studentClassIds: [], ...perms })
         .then(created => {
           S.teachers = [created, ...(S.teachers || [])];
           render();
@@ -822,10 +879,10 @@ const ACT = {
   "pdf-ar": () => exportPdf("ar"),
   "pick-class": el => { S.data.activeId = el.dataset.cid; render(); },
   "new-class": () => classForm(null),
-  "edit-class": () => classForm(activeClass()),
+  "edit-class": () => classForm(managedClass()),
   "del-class": deleteClass,
   "new-student": () => studentForm(null),
-  "edit-student": el => studentForm(activeClass()?.students.find(x => x.id === el.dataset.sid)),
+  "edit-student": el => studentForm(managedClass()?.students.find(x => x.id === el.dataset.sid)),
   "del-student": el => deleteStudent(el.dataset.sid),
   "bulk-add": bulkForm,
   "new-teacher": () => teacherForm(null),
