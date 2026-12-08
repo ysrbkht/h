@@ -51,7 +51,7 @@ const NAV = {
 const navItems = () => isAdmin() ? ["dashboard", "roll", "monthly", "classes", "teachers", "settings"] : ["roll", "monthly"];
 const navBtn = (id, bottom) => {
   const n = NAV[id], on = S.view === id;
-  return `<button type="button" class="${bottom ? "bn" : "nl"}${on ? " active" : ""}" data-view="${id}" title="${esc(n.label)}"${on ? ' aria-current="page"' : ""}>${ic(n.icon, bottom ? 20 : 18)}<span>${esc(bottom ? n.short : n.label)}</span></button>`;
+  return `<button type="button" class="${bottom ? "bn" : "nl"}${on ? " active" : ""}" data-view="${id}"${on ? ' aria-current="page"' : ""}>${ic(n.icon, bottom ? 20 : 18)}<span>${esc(bottom ? n.short : n.label)}</span></button>`;
 };
 
 /* ---------- feedback ---------- */
@@ -251,7 +251,7 @@ function rollList() {
     if (q && !(s.name + " " + s.father + " " + s.reg).toLowerCase().includes(q)) return false;
     return true;
   });
-  return list.length ? list.map(s => rollRow(c, iso, s, locked)).join("") : '<p class="muted center">موردی با این فیلتر پیدا نشد.</p>';
+  return list.length ? list.map(s => rollRow(c, iso, s, locked)).join("") : emptyState("موردی پیدا نشد", "با این فیلتر یا جستجو شاگردی پیدا نشد.");
 }
 function vRoll() {
   const c = activeClass();
