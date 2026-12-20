@@ -1,0 +1,109 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signed() { return request.auth != null; }
+    function me() { return get(/databases/$(database)/documents/profiles/$(request.auth.uid)).data; }
+    function admin(owner) {
+      return signed() && request.auth.uid == owner && me().owner == owner
+        && me().role == 'admin' && me().active == true;
+    }
+    function teacher(owner) {
+      return signed() && me().role == 'teacher' && me().active == true && me().owner == owner
+        && exists(/databases/$(database)/documents/schools/$(owner)/members/$(request.auth.uid));
+    }
+    function assigned(owner, cid) { return teacher(owner) && cid in me().classIds; }
+    function manages(owner, cid) { return assigned(owner,cid) && cid in me().get('studentClassIds', []); }
+    function root(owner) { return get(/databases/$(database)/documents/schools/$(owner)).data; }
+    function live(owner,v) { return root(owner).live == v; }
+    function writable(owner,v) { return live(owner,v) && root(owner).staging == ''; }
+    function adminWrite(owner,v) {
+      return admin(owner) && (writable(owner,v) || root(owner).staging == v);
+    }
+    function openClass(owner,v,cid) {
+      return get(/databases/$(database)/documents/schools/$(owner)/versions/$(v)/classes/$(cid)).data.deleted == false;
+    }
+    function dateCode(t) { return string(t.year()*10000 + t.month()*100 + t.day()); }
+    function schoolDay() {
+      // Afghanistan UTC+04:30. Keep in sync with SCHOOL_OFFSET_MINUTES.
+      let local = request.time + duration.value(270, 'm');
+      return dateCode(local);
+    }
+    match /profiles/{uid} {
+      allow get: if signed() && (request.auth.uid == uid || admin(resource.data.owner));
+      allow list: if signed() && resource.data.owner == request.auth.uid && admin(request.auth.uid);
+      allow create: if signed() && admin(request.auth.uid) && uid != request.auth.uid
+        && request.resource.data.owner == request.auth.uid && request.resource.data.role == 'teacher';
+      allow update: if admin(resource.data.owner) && resource.data.role == 'teacher'
+        && request.resource.data.owner == resource.data.owner && request.resource.data.role == 'teacher';
+    }
+    match /teachers/{owner} { allow get: if admin(owner); }
+    match /schools/{owner} {
+      allow get: if admin(owner) || teacher(owner);
+      allow create, update: if admin(owner) && request.resource.data.keys().hasOnly(['live','staging'])
+        && request.resource.data.live is string && request.resource.data.staging is string;
+      // Trusted enrollment is outside the legacy, self-editable profile path.
+      match /members/{uid} {
+        allow read, write: if admin(owner);
+      }
+      match /versions/{v} {
+        allow get: if admin(owner) || (teacher(owner) && live(owner,v));
+        allow write: if adminWrite(owner,v);
+        match /events/{id} {
+          allow read: if admin(owner);
+          allow write: if adminWrite(owner,v);
+          allow create: if teacher(owner) && writable(owner,v)
+            && request.resource.data.keys().hasOnly(['ts','actor','actorUid','role','action','detail'])
+            && request.resource.data.actorUid == request.auth.uid && request.resource.data.role == 'teacher'
+            && request.resource.data.actor == me().name && request.resource.data.ts == request.time
+            && request.resource.data.action is string && request.resource.data.action.size() <= 100
+            && request.resource.data.detail is string && request.resource.data.detail.size() <= 1000;
+        }
+        match /moves/{sid} {
+          allow write: if adminWrite(owner,v) || (writable(owner,v)
+            && manages(owner,request.resource.data.from) && manages(owner,request.resource.data.to)
+            && request.resource.data.from != request.resource.data.to
+            && request.resource.data.actor == request.auth.uid && request.resource.data.at == request.time);
+        }
+        match /classes/{cid} {
+          allow read: if admin(owner) || (live(owner,v) && assigned(owner,cid));
+          allow write: if adminWrite(owner,v);
+          function canReadClass() {
+            return admin(owner) || (live(owner,v) && assigned(owner,cid) && openClass(owner,v,cid));
+          }
+          function studentEditor() { return writable(owner,v) && manages(owner,cid) && openClass(owner,v,cid); }
+          match /students/{sid} {
+            allow read: if canReadClass();
+            allow write: if adminWrite(owner,v);
+            allow create, update: if studentEditor() && request.resource.data.keys().hasOnly(['name','father','reg','ex','phone','note','order'])
+              && request.resource.data.name is string && request.resource.data.name.size() > 0
+              && request.resource.data.name.size() <= 500 && request.resource.data.order is number
+              && request.resource.data.father is string && request.resource.data.father.size() <= 500
+              && request.resource.data.reg is string && request.resource.data.reg.size() <= 200
+              && request.resource.data.ex is string && request.resource.data.ex.size() <= 200
+              && request.resource.data.phone is string && request.resource.data.phone.size() <= 200
+              && request.resource.data.note is string && request.resource.data.note.size() <= 8000;
+            function moving() {
+              let move = getAfter(/databases/$(database)/documents/schools/$(owner)/versions/$(v)/moves/$(sid)).data;
+              return move.actor == request.auth.uid && move.at == request.time && move.from == cid
+                && manages(owner,move.to) && openClass(owner,v,move.to)
+                && getAfter(/databases/$(database)/documents/schools/$(owner)/versions/$(v)/classes/$(move.to)/students/$(sid)).data.name is string;
+            }
+            allow delete: if studentEditor() && moving();
+          }
+          match /days/{day} {
+            allow read: if canReadClass();
+            allow write: if adminWrite(owner,v);
+            allow create, update: if writable(owner,v) && assigned(owner,cid) && openClass(owner,v,cid)
+              && day.matches('[0-9]{8}') && (me().get('onlyToday',false) == false || day == schoolDay())
+              && request.resource.data.keys().hasOnly(['marks','date'])
+              && request.resource.data.date is timestamp && day == dateCode(request.resource.data.date)
+              && request.resource.data.date == request.resource.data.date.date()
+              && request.resource.data.date <= request.time + duration.value(270, 'm')
+              && request.resource.data.marks is map && request.resource.data.marks.size() <= 2000
+              && request.resource.data.marks.values().hasOnly(['p','a','e','']);
+          }
+        }
+      }
+    }
+  }
+}

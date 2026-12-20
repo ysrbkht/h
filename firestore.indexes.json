@@ -1,0 +1,6 @@
+{
+  "indexes": [],
+  "fieldOverrides": [
+    { "collectionGroup": "days", "fieldPath": "marks", "indexes": [] }
+  ]
+}

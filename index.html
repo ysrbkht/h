@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="fa-AF" dir="rtl" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#0A1628">
+<meta name="description" content="سامانه حاضری مکتب: ثبت روزانه حضور شاگردان، گزارش ماهانه و مدیریت مدرسان.">
+<meta name="robots" content="noindex, nofollow">
+<title>حاضری</title>
+<script>
+  try {
+    var t = localStorage.getItem("hazeri_v5_theme");
+    if (t) document.documentElement.dataset.theme = t;
+  } catch (e) {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body>
+<div id="splash" class="splash" role="status" aria-live="polite">
+  <div class="splash-ring" aria-hidden="true"></div>
+  <div class="splash-txt">در حال آماده‌سازی دفتر حاضری هوشمند...</div>
+</div>
+
+<!-- ===== Split-Screen Login (Single-Class Edition — Zero Forgot Password / Zero Offline Mode) ===== -->
+<section id="authView" class="login-view" hidden aria-label="ورود به سامانه">
+  <div class="login-showcase" aria-hidden="true">
+    <div class="showcase-inner">
+      <div class="showcase-brand">
+        <div class="showcase-logo mark" id="showcaseLogo"></div>
+        <div>
+          <h2 id="showcaseInst">سامانۀ حاضری مرکز</h2>
+          <span id="showcaseSub">دفتر حاضری هوشمند و گزارش رسمی ماهانه</span>
+        </div>
+      </div>
+
+      <div class="showcase-hero">
+        <div class="showcase-pill">حاضری صنف‌ها</div>
+        <h1>ثبت سریع حاضری روزانه، تحلیل ماهانه و گزارش رسمی PDF در یک نگاه</h1>
+        <p>حاضری هر صنف را ثبت کنید و گزارش ماهانه را به فارسی یا عربی بگیرید.</p>
+        <div class="showcase-feats">
+          <div class="showcase-feat">
+            <div class="feat-ic" data-ic="clipboard-check"></div>
+            <div><strong>حاضری سریع و دقیق:</strong> ثبت وضعیت هر شاگرد به نوبت</div>
+          </div>
+          <div class="showcase-feat">
+            <div class="feat-ic" data-ic="bar-chart-3"></div>
+            <div><strong>داشبورد تحلیلی صنف:</strong> روند هفتگی، آمار روزانه و غیبت‌های متوالی</div>
+          </div>
+          <div class="showcase-feat">
+            <div class="feat-ic" data-ic="file-text"></div>
+            <div><strong>گزارش رسمی PDF فارسی و عربی:</strong> خروجی استاندارد A4 با فونت Vazirmatn، لوگو </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="showcase-foot">
+        <span>همگام‌سازی امن ابری با Firebase Firestore</span>
+        <span>تهیه و تنظیم: <a href="https://yaserbakhtiar.github.io" target="_blank" rel="noopener">یاسر بختیار</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-card">
+      <div class="login-card-head">
+        <div class="login-logo-box mark" id="loginLogo"></div>
+        <div>
+          <h2 id="loginInstTitle">ورود به حساب</h2>
+          <p id="loginInstSub">دفتر حاضری هوشمند</p>
+        </div>
+      </div>
+      <p class="login-desc">برای مشاهده و ثبت حاضری صنف، ایمیل و رمز عبور خود را وارد کنید.</p>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label class="field-lbl" for="loginEmail">ایمیل کاربری</label>
+          <input name="email" id="loginEmail" class="inp inp-ltr" type="email" inputmode="email" placeholder="name@institute.com" autocomplete="username" required>
+        </div>
+
+        <div class="field">
+          <label class="field-lbl" for="loginPass">رمز عبور</label>
+          <div class="pw-wrap">
+            <input name="password" id="loginPass" class="inp inp-ltr" type="password" placeholder="••••••••" autocomplete="current-password" required>
+            <button type="button" id="pwToggle" class="pw-eye" aria-label="نمایش یا پنهان کردن رمز عبور" title="نمایش یا پنهان کردن رمز"></button>
+          </div>
+        </div>
+
+        <div id="authErr" class="login-err" role="alert" aria-live="assertive"></div>
+
+        <button type="submit" id="loginBtn" class="btn btn-primary btn-lg" style="margin-top:8px">
+          <span>ورود به حساب</span>
+        </button>
+      </form>
+
+      <div class="login-sec-foot">
+        <span data-ic="lock" style="display:inline-flex"></span>
+        <span>اتصال امن ابری · ذخیره خودکار در Firestore</span>
+      </div>
+    </div>
+
+    <div class="login-mobile-credit">
+      تهیه و تنظیم توسط <a href="https://yaserbakhtiar.github.io" target="_blank" rel="noopener">یاسر بختیار</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Single-Class Modern App Shell ===== -->
+<div id="appView" class="app-shell" hidden>
+  <div id="sbBackdrop" class="sb-backdrop" aria-hidden="true"></div>
+
+  <aside id="sidebar" class="sidebar" aria-label="منوی اصلی">
+    <div class="sb-head">
+      <div class="sb-logo mark" id="brandLogo"></div>
+      <div class="sb-brand">
+        <h1 id="instName">دفتر حاضری</h1>
+        <span id="instSub">سامانۀ حاضری مرکز</span>
+      </div>
+      <button type="button" id="sbCloseBtn" class="btn btn-ghost btn-icon sm sb-close" aria-label="بستن منو"></button>
+    </div>
+
+    <nav id="nav" class="sb-nav" aria-label="بخش‌های سامانه"></nav>
+
+    <div class="sb-foot">
+      <div class="user-card">
+        <div class="user-av" id="meAv"></div>
+        <div class="user-meta">
+          <div class="user-name" id="meName">یاسر بختیار</div>
+          <div class="user-role" id="meRole">مدرس صنف</div>
+        </div>
+        <button type="button" id="logoutBtn" data-act="logout" class="btn btn-ghost btn-icon sm" aria-label="خروج از حساب" title="خروج از حساب"></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="app-body main-col">
+    <header class="topbar top">
+      <div class="tb-right">
+        <button type="button" id="tbMenuBtn" class="btn btn-outline btn-icon sm tb-menu" aria-label="باز کردن منو"></button>
+        <div class="tb-title-wrap">
+          <h2 id="pageTitle" class="tb-title">داشبورد صنف</h2>
+          <div id="pageSub" class="tb-sub">آمار زنده و وضعیت حضور شاگردان</div>
+          <div id="tbClass" class="tb-class"></div>
+        </div>
+      </div>
+
+      <div class="tb-left">
+        <div class="class-control">
+          <svg class="tool-glyph class-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5"/></svg>
+          <select id="classPick" class="cls-picker" aria-label="انتخاب صنف"></select>
+          <svg class="tool-glyph pick-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </div>
+        <button type="button" id="syncPill" data-act="sync-retry" class="sync-pill" title="وضعیت همگام‌سازی ابری" aria-live="polite">
+          <svg class="tool-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18h10a4.5 4.5 0 0 0 .5-9A6 6 0 0 0 6 8.5 4.8 4.8 0 0 0 7 18Z"/></svg>
+          <!-- Font Awesome Free 5 Solid: check. Icons by Fonticons, Inc. (CC BY 4.0). https://fontawesome.com/license/free -->
+          <svg class="sync-check" viewBox="0 0 512 512" aria-hidden="true"><path fill="currentColor" d="M173.898 439.404l-166.4-166.4c-9.997-9.997-9.997-26.206 0-36.204l36.203-36.204c9.997-9.998 26.207-9.998 36.204 0L192 312.69l240.095-240.094c9.997-9.997 26.207-9.997 36.204 0l36.203 36.204c9.997 9.997 9.997 26.206 0 36.204l-294.4 294.401c-9.998 9.997-26.207 9.997-36.204-.001z"/></svg>
+          <span class="sync-dot"></span>
+          <span class="sync-txt">همگام‌سازی‌شده</span>
+        </button>
+        <button type="button" id="themeBtn" data-act="theme" class="btn btn-outline btn-icon sm" aria-label="تغییر تم روشن یا تاریک" title="تغییر تم"></button>
+      </div>
+    </header>
+
+    <main id="main" class="main-area" tabindex="-1"></main>
+
+    <footer class="app-footer">
+      دفتر حاضری هوشمند · تهیه و تنظیم توسط <a href="https://yaserbakhtiar.github.io" target="_blank" rel="noopener">یاسر بختیار</a>
+    </footer>
+  </div>
+
+  <nav id="bnav" class="bottom-nav" aria-label="ناوبری سریع موبایل"></nav>
+</div>
+
+<div id="modalRoot" hidden></div>
+<div id="toasts" class="toast-root" aria-live="polite"></div>
+<div id="printRoot"></div>
+
+<script src="core.js?v=4"></script>
+<script src="cloud.js?v=6"></script>
+<script src="app.js?v=10"></script>
+</body>
+</html>
